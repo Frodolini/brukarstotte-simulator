@@ -9,6 +9,7 @@ import {
   formatDuration,
   loadShiftState,
   reopenTicket,
+  resetSingleTicket,
   resolveTicket,
   runDiagnosticTool,
   saveShiftState,
@@ -205,6 +206,13 @@ function renderWorkspace(): void {
     },
     onReopenTicket: (ticketId) => {
       reopenTicket(state, ticketId);
+      saveShiftState(state);
+      renderQueue();
+      renderWorkspace();
+    },
+    onResetTrainingTicket: (ticketId) => {
+      resetSingleTicket(state, ticketId);
+      state.activeTab = "samtale";
       saveShiftState(state);
       renderQueue();
       renderWorkspace();

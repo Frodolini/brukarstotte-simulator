@@ -2,6 +2,27 @@ import type { KbArticle } from "../types/ticket.ts";
 
 export const KNOWLEDGE_BASE: KbArticle[] = [
   {
+    id: "KB-100",
+    title: "Lyd og mikrofon i Teams etter tilkopling av ekstern skjerm",
+    category: "Maskinvare",
+    tags: ["Teams", "lyd", "mikrofon", "HDMI", "øving"],
+    summary:
+      "Når ein koplar ein berbar PC til møteromsskjerm eller dokk med HDMI/DisplayPort, tek Windows ofte over som standard lydenheit og sender lyden til ein skjerm utan høgtalarar eller feil mikrofon.",
+    symptoms: [
+      "Brukaren høyrer ingenting i Teams, eller motparten høyrer ikkje brukaren.",
+      "Lydikonet i Windows står ikkje på dempa, men namnet på avspelingseininga viser ein skjermmodell.",
+      "Lyden verka heilt fint før PC-en vart kopla til møterommet eller storskjermen.",
+    ],
+    steps: [
+      "Avklar om feilen gjeld både lyd ut og mikrofon, og om ein ekstern skjerm eller hovudsett nyleg vart kopla til.",
+      "Sjekk standard lydenheit i Windows (`Get-AudioDevice` / Lydinnstillingar) og einingsval i Teams → Innstillingar → Einingar.",
+      "Set standard høgtalar og mikrofon tilbake til hovudsettet eller dei innebygde høgtalarane på PC-en.",
+      "Køyr ein rask testanrop-sjekk i Teams for å stadfeste at både lyd og mikrofon verkar.",
+    ],
+    prevention:
+      "Vis brukarar korleis dei raskt byter lydenheit via høgtalarikonet på oppgåvelinja (`Win + Ctrl + V`) før møte.",
+  },
+  {
     id: "KB-101",
     title: "Nettverksskrivar står som «Fråkopla» etter straumbrot eller DHCP-fornying",
     category: "Utskrift",

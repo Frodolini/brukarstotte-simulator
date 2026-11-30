@@ -258,6 +258,14 @@ export function reopenTicket(state: ShiftState, ticketId: string): void {
   progress.score = null;
 }
 
+export function resetSingleTicket(state: ShiftState, ticketId: string): void {
+  state.progressByTicket[ticketId] = {
+    ...createInitialProgress(),
+    status: "paagar",
+    openedAtElapsedSec: state.elapsedSeconds,
+  };
+}
+
 export function getFilteredTickets(state: ShiftState, tickets: Ticket[]): Ticket[] {
   const query = state.searchQuery.trim().toLowerCase();
   return tickets
@@ -284,6 +292,9 @@ export function getFilteredTickets(state: ShiftState, tickets: Ticket[]): Ticket
       const statusB = state.progressByTicket[b.id]?.status ?? "ny";
       if (statusA === "loyst" && statusB !== "loyst") return 1;
       if (statusA !== "loyst" && statusB === "loyst") return -1;
+      if (Boolean(a.isTraining) !== Boolean(b.isTraining)) {
+        return a.isTraining ? -1 : 1;
+      }
       return PRIORITY_RANK[b.priority] - PRIORITY_RANK[a.priority];
     });
 }
@@ -337,6 +348,7 @@ export function buildShiftReportJson(state: ShiftState, tickets: Ticket[]): stri
       );
       return {
         id: ticket.id,
+        erOvingssak: Boolean(ticket.isTraining),
         tittel: ticket.title,
         kategori: ticket.category,
         prioritet: ticket.priority,

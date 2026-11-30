@@ -1273,6 +1273,36 @@ body {
   background: rgba(255, 255, 255, 0.09);
 }
 
+.badge-training {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: var(--warn);
+}
+
+.queue-training-note {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.score-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.training-banner {
+  background: var(--warn-soft);
+  border: 1px solid var(--warn);
+  border-left: 4px solid var(--warn);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
 @media (max-width: 960px) {
   .helpdesk-layout {
     grid-template-columns: 1fr;

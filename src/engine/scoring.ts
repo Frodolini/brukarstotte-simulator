@@ -109,7 +109,7 @@ export function evaluateTicketScore(
     feedback.push(`Hugs å knyte saka til rett kunnskapsartikkel (${ticket.kbArticleId}).`);
   }
 
-  const slaOnTime = resolvedAtSec <= ticket.slaMinutes * 60;
+  const slaOnTime = ticket.isTraining ? true : resolvedAtSec <= ticket.slaMinutes * 60;
   if (!slaOnTime) {
     feedback.push(`SLA på ${ticket.slaMinutes} min vart overskriden for denne saka.`);
   }
@@ -137,7 +137,8 @@ export function computeShiftSummary(
   tickets: Ticket[],
   progressByTicket: Record<string, TicketProgress>
 ): ShiftSummary {
-  const totalTickets = tickets.length;
+  const gradedTickets = tickets.filter((t) => !t.isTraining);
+  const totalTickets = gradedTickets.length;
   const maxPoints = totalTickets * 100;
 
   let resolvedCount = 0;
@@ -145,7 +146,7 @@ export function computeShiftSummary(
   let slaOnTimeCount = 0;
   let totalPoints = 0;
 
-  for (const ticket of tickets) {
+  for (const ticket of gradedTickets) {
     const progress = progressByTicket[ticket.id];
     if (!progress || progress.status !== "loyst" || !progress.score) {
       continue;

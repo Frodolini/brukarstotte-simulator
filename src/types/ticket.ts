@@ -45,6 +45,7 @@ export interface ResolutionOption {
 
 export interface Ticket {
   id: string;
+  isTraining?: boolean;
   title: string;
   category: string;
   priority: Priority;

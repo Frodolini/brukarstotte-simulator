@@ -62,6 +62,11 @@ export function renderQueuePanel(
     { id: "loyst", label: `Løyst (${counts.loyst})` },
   ];
 
+  const gradedTickets = tickets.filter((t) => !t.isTraining);
+  const gradedResolvedCount = gradedTickets.filter(
+    (t) => state.progressByTicket[t.id]?.status === "loyst"
+  ).length;
+
   const listMarkup =
     filtered.length === 0
       ? `<div class="empty-queue">Ingen saker matchar filteret. Prøv å nullstille søk eller statusfilter.</div>`
@@ -76,30 +81,37 @@ export function renderQueuePanel(
               state.elapsedSeconds
             );
             const slaWarning =
-              status !== "loyst" && slaRemaining <= 180
+              !ticket.isTraining && status !== "loyst" && slaRemaining <= 180
                 ? slaRemaining < 0
                   ? "sla-breach"
                   : "sla-warn"
                 : "";
 
-            const footerRight =
-              status === "loyst" && progress?.score
-                ? `<span class="queue-score">${esc(progress.score.total)} / 100 p</span>`
-                : `<span class="queue-sla ${slaWarning}" data-sla-ticket="${esc(ticket.id)}">${
-                    slaRemaining < 0 ? "SLA broten " : "SLA "
-                  }${esc(formatDuration(slaRemaining))}</span>`;
+            const footerRight = ticket.isTraining
+              ? status === "loyst" && progress?.score
+                ? `<span class="queue-score">${esc(progress.score.total)} / 100 p (øving)</span>`
+                : `<span class="queue-training-note">Øving · tel ikkje</span>`
+              : status === "loyst" && progress?.score
+              ? `<span class="queue-score">${esc(progress.score.total)} / 100 p</span>`
+              : `<span class="queue-sla ${slaWarning}" data-sla-ticket="${esc(ticket.id)}">${
+                  slaRemaining < 0 ? "SLA broten " : "SLA "
+                }${esc(formatDuration(slaRemaining))}</span>`;
+
+            const topBadge = ticket.isTraining
+              ? `<span class="badge badge-training">Øvingssak</span>`
+              : `<span class="badge ${priorityClass(ticket.priority)}">${esc(ticket.priority)}</span>`;
 
             return `
               <button
                 type="button"
-                class="queue-item ${isSelected ? "is-selected" : ""} status-${esc(status)}"
+                class="queue-item ${isSelected ? "is-selected" : ""} ${ticket.isTraining ? "is-training" : ""} status-${esc(status)}"
                 data-ticket-id="${esc(ticket.id)}"
                 aria-current="${isSelected ? "true" : "false"}"
               >
                 <div class="queue-item-top">
                   <span class="ticket-id">${esc(ticket.id)}</span>
                   <div class="queue-badges">
-                    <span class="badge ${priorityClass(ticket.priority)}">${esc(ticket.priority)}</span>
+                    ${topBadge}
                     <span class="badge status-badge status-${esc(status)}">${esc(statusLabel(status))}</span>
                   </div>
                 </div>
@@ -117,7 +129,7 @@ export function renderQueuePanel(
     <div class="queue-header">
       <div class="queue-title-row">
         <h2>Sakskø</h2>
-        <span class="queue-resolved-pill">${esc(counts.loyst)} / ${esc(counts.alle)} løyst</span>
+        <span class="queue-resolved-pill">${esc(gradedResolvedCount)} / ${esc(gradedTickets.length)} løyst</span>
       </div>
       <div class="queue-controls">
         <label class="sr-only" for="queue-search-input">Søk i sakskø</label>
@@ -190,6 +202,7 @@ export function updateQueueSlaTimers(
   tickets: Ticket[]
 ): void {
   for (const ticket of tickets) {
+    if (ticket.isTraining) continue;
     const el = container.querySelector<HTMLElement>(`[data-sla-ticket="${ticket.id}"]`);
     if (!el) continue;
     const progress = state.progressByTicket[ticket.id];

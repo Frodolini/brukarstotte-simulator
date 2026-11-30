@@ -24,8 +24,9 @@ export function renderSummaryModal(
 
   container.hidden = false;
   const summary = computeShiftSummary(tickets, state.progressByTicket);
+  const gradedTickets = tickets.filter((t) => !t.isTraining);
 
-  const rowsHtml = tickets
+  const rowsHtml = gradedTickets
     .map((ticket) => {
       const p = state.progressByTicket[ticket.id];
       const status = p?.status ?? "ny";
@@ -62,7 +63,7 @@ export function renderSummaryModal(
         <div class="modal-header">
           <div>
             <h2 id="summary-modal-title">Skiftrapport og vurdering</h2>
-            <p class="modal-subtitle">Skifttid så langt: ${esc(formatDuration(state.elapsedSeconds))}</p>
+            <p class="modal-subtitle">Skifttid så langt: ${esc(formatDuration(state.elapsedSeconds))} · ${esc(gradedTickets.length)} vurderte saker (ØVING-01 tel ikkje)</p>
           </div>
           <button type="button" class="btn btn-secondary" id="summary-close-btn">Lukk</button>
         </div>

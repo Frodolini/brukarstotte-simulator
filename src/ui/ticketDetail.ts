@@ -22,6 +22,7 @@ export interface TicketDetailCallbacks {
   onUpdateDocumentation: (ticketId: string, closureNote: string, kbId: string) => void;
   onResolveTicket: (ticketId: string) => void;
   onReopenTicket: (ticketId: string) => void;
+  onResetTrainingTicket: (ticketId: string) => void;
   onOpenKb: (articleId?: string) => void;
 }
 
@@ -169,12 +170,19 @@ function renderScoreSummary(
     <section class="score-card ${isOptimal ? "score-good" : "score-warn"}" aria-label="Resultat for saka">
       <div class="score-card-top">
         <div>
-          <span class="score-eyebrow">Saka er lukka og vurdert</span>
+          <span class="score-eyebrow">${ticket.isTraining ? "Øvingssaka er lukka og vurdert (tel ikkje i skiftrapport)" : "Saka er lukka og vurdert"}</span>
           <h3>Resultat for ${esc(ticket.id)}: ${esc(score.total)} / 100 poeng</h3>
         </div>
-        <button type="button" class="btn btn-secondary" data-reopen-ticket="true">
-          Opne sak på nytt
-        </button>
+        <div class="score-card-actions">
+          ${
+            ticket.isTraining
+              ? `<button type="button" class="btn btn-secondary" data-reset-training="${esc(ticket.id)}">Nullstill øvingssak</button>`
+              : ""
+          }
+          <button type="button" class="btn btn-secondary" data-reopen-ticket="true">
+            Opne sak på nytt
+          </button>
+        </div>
       </div>
 
       <div class="score-breakdown">
@@ -195,8 +203,8 @@ function renderScoreSummary(
           <strong>${esc(score.documentationPoints)} / 15</strong>
         </div>
         <div class="score-metric">
-          <span>SLA-mål (${esc(ticket.slaMinutes)} min)</span>
-          <strong>${score.slaOnTime ? "Innanfor" : "Overskriden"}</strong>
+          <span>${ticket.isTraining ? "Øving" : `SLA-mål (${esc(ticket.slaMinutes)} min)`}</span>
+          <strong>${ticket.isTraining ? "Tel ikkje" : score.slaOnTime ? "Innanfor" : "Overskriden"}</strong>
         </div>
       </div>
 
@@ -359,25 +367,46 @@ export function renderTicketDetail(
     (o) => o.helpful && progress.askedDialogueIds.includes(o.id)
   ).length;
 
+  const trainingBanner = ticket.isTraining
+    ? `
+      <div class="training-banner" role="note">
+        <strong>Øvingssak – prøv deg trygt fram!</strong>
+        <span>Denne saka tel ikkje på skiftpoenga. Prøv flyten: <b>1. Samtale</b> → <b>2. Diagnose</b> → <b>3. Løysing + KB + notat</b> → <b>Lukk sak</b>.</span>
+      </div>
+    `
+    : "";
+
   container.innerHTML = `
     <div class="ticket-header-card">
       <div class="ticket-header-top">
         <div class="ticket-breadcrumbs">
           <span class="ticket-id-lg">${esc(ticket.id)}</span>
+          ${ticket.isTraining ? `<span class="badge badge-training">Øvingssak</span>` : ""}
           <span class="badge">${esc(ticket.category)}</span>
-          <span class="badge prio-badge">${esc(ticket.priority)} prioritet</span>
+          ${ticket.isTraining ? "" : `<span class="badge prio-badge">${esc(ticket.priority)} prioritet</span>`}
           <span class="badge status-badge status-${esc(progress.status)}">${esc(statusLabel(progress.status))}</span>
         </div>
         <div class="ticket-header-actions">
-          <span class="sla-pill ${slaClass}" data-detail-sla="${esc(ticket.id)}">
-            ${
-              progress.status === "loyst"
-                ? `Løyst på ${esc(formatDuration(progress.resolvedAtElapsedSec ?? 0))}`
-                : slaRemaining < 0
-                ? `SLA broten (${esc(formatDuration(slaRemaining))})`
-                : `SLA att: ${esc(formatDuration(slaRemaining))}`
-            }
-          </span>
+          ${
+            ticket.isTraining
+              ? `
+            <span class="sla-pill">Øving · tel ikkje</span>
+            <button type="button" class="btn btn-secondary" data-reset-training="${esc(ticket.id)}">
+              Nullstill øvingssak
+            </button>
+          `
+              : `
+            <span class="sla-pill ${slaClass}" data-detail-sla="${esc(ticket.id)}">
+              ${
+                progress.status === "loyst"
+                  ? `Løyst på ${esc(formatDuration(progress.resolvedAtElapsedSec ?? 0))}`
+                  : slaRemaining < 0
+                  ? `SLA broten (${esc(formatDuration(slaRemaining))})`
+                  : `SLA att: ${esc(formatDuration(slaRemaining))}`
+              }
+            </span>
+          `
+          }
           ${
             progress.status !== "loyst"
               ? `
@@ -403,6 +432,8 @@ export function renderTicketDetail(
         <div><span class="meta-label">Innmeldt:</span> kl. ${esc(ticket.reportedAt)}</div>
       </div>
     </div>
+
+    ${trainingBanner}
 
     <div class="workspace-tabs" role="tablist" aria-label="Arbeidsområde for sak">
       <button
@@ -521,6 +552,12 @@ export function renderTicketDetail(
   container.querySelector("[data-reopen-ticket]")?.addEventListener("click", () => {
     callbacks.onReopenTicket(ticket.id);
   });
+
+  container.querySelectorAll<HTMLButtonElement>("[data-reset-training]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      callbacks.onResetTrainingTicket(ticket.id);
+    });
+  });
 }
 
 export function updateDetailSlaTimer(
@@ -528,7 +565,7 @@ export function updateDetailSlaTimer(
   state: ShiftState,
   ticket: Ticket | undefined
 ): void {
-  if (!ticket) return;
+  if (!ticket || ticket.isTraining) return;
   const el = container.querySelector<HTMLElement>(`[data-detail-sla="${ticket.id}"]`);
   if (!el) return;
   const progress = state.progressByTicket[ticket.id];

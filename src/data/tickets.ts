@@ -2,6 +2,122 @@ import type { Ticket } from "../types/ticket.ts";
 
 export const TICKETS: Ticket[] = [
   {
+    id: "ØVING-01",
+    isTraining: true,
+    title: "Lyd og mikrofon verkar ikkje i Teams før møtet",
+    category: "Maskinvare",
+    priority: "Normal",
+    slaMinutes: 30,
+    requesterName: "Sofie Lind",
+    requesterRole: "Rådgjevar",
+    device: "STORD-RAD-002 (Windows 11) + HDMI-storskjerm",
+    reportedAt: "08:00",
+    initialMessage:
+      "Hei! Eg skal inn i eit Teams-møte om fem minutt, og eg høyrer ingenting når folk snakkar – og dei høyrer ikkje meg heller! Eg kopla nett PC-en til storskjermen på møterommet med HDMI-kabel.",
+    kbArticleId: "KB-100",
+    dialogueOptions: [
+      {
+        id: "d1",
+        label: "Endring – kva skjedde før lyden forsvann?",
+        agentMessage:
+          "Hei Sofie! Verka lyden og hovudsettet ditt før du plugga i HDMI-kabelen til storskjermen?",
+        userReply:
+          "Ja, eg hadde eit anna møte på kontoret for ti minutt sidan med USB-hovudsettet mitt, og då verka både lyd og mikrofon heilt fint!",
+        helpful: true,
+        feedback: "Bra! Når feilen oppstod akkurat ved HDMI-tilkopling, peikar det rett mot feil vald lydenheit.",
+      },
+      {
+        id: "d2",
+        label: "Demping – er lyd eller mikrofon slått av?",
+        agentMessage:
+          "Kan du sjå om mikrofonknappen i Teams er kryssa over, eller om høgtalarikonet nede til høgre på PC-en står på dempa (mute)?",
+        userReply:
+          "Nei, verken mikrofonen i Teams eller lyden i Windows står på dempa – volumet står på 70 %.",
+        helpful: true,
+        feedback: "Nyttig avklaring: Då slepp du å leite etter ein fysisk mute-brytar og kan sjekke einingslista.",
+      },
+      {
+        id: "d3",
+        label: "Skjerm – viser HDMI-kabelen bilete?",
+        agentMessage: "Kjem sjølve biletet frå PC-en opp på storskjermen via HDMI?",
+        userReply: "Ja, biletet er skarpt og fint på skjermen, det er berre lyden som er borte.",
+        helpful: false,
+        feedback: "Litt på sida når brukaren berre meldte om lyd – fokuser på lydenheiter først.",
+      },
+    ],
+    diagnosticTools: [
+      {
+        id: "t1",
+        command: "Get-AudioDevice -List | Select-Object Type, Default, Name",
+        title: "Sjekk standard lyd- og mikrofoneining i Windows",
+        category: "Maskinvare",
+        output: `Type       Default  Name
+----       -------  ----
+Playback   True     DELL P2723D (NVIDIA High Definition Audio / HDMI)
+Playback   False    Jabra Evolve2 40 (USB Headset)
+Recording  True     Microphone Array (Realtek, lokk lukka)
+Recording  False    Jabra Evolve2 40 (USB Headset)`,
+        keyFinding: true,
+        summaryHint:
+          "Windows har skifta standard lydutgang til HDMI-skjermen (`DELL P2723D`) utan høgtalar, og mikrofon står på innebygd array i staden for Jabra-hovudsettet.",
+      },
+      {
+        id: "t2",
+        command: "Get-TeamsAudioSettings -User sofie.lind",
+        title: "Kontroller vald høgtalar og mikrofon i Teams",
+        category: "System",
+        output: `SpeakerDevice    : System Default (DELL P2723D HDMI)
+MicrophoneDevice : System Default (Realtek Microphone Array)
+TestCallStatus   : Ready`,
+        keyFinding: true,
+        summaryHint: "Teams følgjer systemstandard og brukar feil høgtalar og mikrofon.",
+      },
+      {
+        id: "t3",
+        command: "Test-NetConnection teams.microsoft.com -Port 443",
+        title: "Test nettverkstilkopling mot Teams",
+        category: "Nettverk",
+        output: `ComputerName     : teams.microsoft.com
+RemotePort       : 443
+TcpTestSucceeded : True`,
+        keyFinding: false,
+        summaryHint: "Nettverket mot Teams verkar normalt.",
+      },
+    ],
+    resolutionOptions: [
+      {
+        id: "r1",
+        title: "Vel `Jabra Evolve2 40` som standard lyd og mikrofon i Windows/Teams og køyr eit testanrop",
+        description:
+          "Byt standard avspeling og innspeling frå HDMI-skjermen tilbake til `Jabra Evolve2 40` i Windows og Teams-innstillingane, og stadfest med brukaren.",
+        isOptimal: true,
+        feedback:
+          "Flott jobba på øvingssaka! Dette er akkurat arbeidsflyten du skal bruke på dei 8 neste sakene òg.",
+      },
+      {
+        id: "r2",
+        title: "Reinstaller Microsoft Teams og slett Office-profilen til brukaren",
+        description: "Avinstaller Teams og set opp alt på nytt før møtet.",
+        isOptimal: false,
+        feedback: "Altfor tregt og unødvendig når det berre er feil lydenheit som er vald.",
+      },
+      {
+        id: "r3",
+        title: "Trekk ut HDMI-kabelen så brukaren ikkje får vist bilete i møterommet",
+        description: "Fjern HDMI-tilkoplinga utan å endre lydval.",
+        isOptimal: false,
+        feedback: "Ikkje ei god løysing: då mistar ho storskjermen i møtet.",
+      },
+      {
+        id: "r4",
+        title: "Bestill nytt hovudsett fordi Jabra-eininga truleg er øydelagd",
+        description: "Opprett garantiordre på nytt USB-hovudsett.",
+        isOptimal: false,
+        feedback: "Feil: Hovudsettet verkar fint, det var berre ikkje vald som standardeining.",
+      },
+    ],
+  },
+  {
     id: "INC-2041",
     title: "Skrivar på lærarrommet står «Fråkopla» etter helga",
     category: "Utskrift",
