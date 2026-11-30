@@ -1239,6 +1239,40 @@ body {
   text-align: center;
 }
 
+.chat-bubble code,
+.chat-pedagogy code,
+.tool-finding code,
+.resolution-body code,
+.score-feedback-list code,
+.kb-article-view code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.86em;
+  padding: 0.08em 0.36em;
+  border-radius: 5px;
+  background: rgba(22, 34, 26, 0.08);
+  border: 1px solid var(--border);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .chat-bubble code,
+  :root:not([data-theme="light"]) .chat-pedagogy code,
+  :root:not([data-theme="light"]) .tool-finding code,
+  :root:not([data-theme="light"]) .resolution-body code,
+  :root:not([data-theme="light"]) .score-feedback-list code,
+  :root:not([data-theme="light"]) .kb-article-view code {
+    background: rgba(255, 255, 255, 0.09);
+  }
+}
+
+:root[data-theme="dark"] .chat-bubble code,
+:root[data-theme="dark"] .chat-pedagogy code,
+:root[data-theme="dark"] .tool-finding code,
+:root[data-theme="dark"] .resolution-body code,
+:root[data-theme="dark"] .score-feedback-list code,
+:root[data-theme="dark"] .kb-article-view code {
+  background: rgba(255, 255, 255, 0.09);
+}
+
 @media (max-width: 960px) {
   .helpdesk-layout {
     grid-template-columns: 1fr;

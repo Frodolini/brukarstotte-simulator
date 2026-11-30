@@ -17,7 +17,7 @@ export const TICKETS: Ticket[] = [
     dialogueOptions: [
       {
         id: "d1",
-        label: "Skjer dette for fleire lærarar på rommet, eller berre på din PC?",
+        label: "Omfang – berre deg eller fleire på rommet?",
         agentMessage:
           "Hei Ingrid! Skjer dette berre frå din PC, eller har kollegaer på lærarrommet same problemet i dag?",
         userReply:
@@ -27,7 +27,7 @@ export const TICKETS: Ticket[] = [
       },
       {
         id: "d2",
-        label: "Har du sjekka om det er papir og toner i skrivaren?",
+        label: "Rekvisita – sjekk papir og toner",
         agentMessage:
           "Kan du sjå etter om det er nok papir i skuffa og om det blinkar gult for toner på skjermen?",
         userReply:
@@ -37,7 +37,7 @@ export const TICKETS: Ticket[] = [
       },
       {
         id: "d3",
-        label: "Kva viser nettverksmenyen på skrivaren om IP-adresse?",
+        label: "Nettverk – les av IP-adressa på skrivarskjermen",
         agentMessage:
           "Kunne du trykt på «Systemstatus / Nettverk» på skrivarskjermen og lese opp IP-adressa han står med no?",
         userReply:
@@ -135,7 +135,7 @@ Running  Spooler            Print Spooler`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Får du skrive ut frå ein skule-PC eller nettsida for web-utskrift?",
+        label: "Kryssjekk – utskrift frå skule-PC eller web",
         agentMessage:
           "Hei Ola! Har du testa om utskrifta dukkar opp når du loggar på ein skule-PC eller bruker web-utskrift med skulekontoen din?",
         userReply:
@@ -145,7 +145,7 @@ Running  Spooler            Print Spooler`,
       },
       {
         id: "d2",
-        label: "Kva heiter brukaren din lokalt på den private PC-en?",
+        label: "Identitet – lokalt brukarnamn på privat PC",
         agentMessage:
           "Kva brukarnamn er du logga inn med på Windows på din eigen PC, og brukte du skule-e-posten då du la til skrivaren?",
         userReply:
@@ -155,7 +155,7 @@ Running  Spooler            Print Spooler`,
       },
       {
         id: "d3",
-        label: "Har du prøvd å halde elevkortet opp ned mot lesaren?",
+        label: "Kortlesar – prøv å snu elevkortet",
         agentMessage: "Kan du snu elevkortet og halde det mot lesaren i 5 sekund?",
         userReply: "Kortet pip og loggar meg inn kvar gong, så lesaren tek kortet heilt fint.",
         helpful: false,
@@ -246,7 +246,7 @@ ola.nordmann@skule.no  RF-8841209     08:17 (FollowMe-2etg)`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Har du eller nokon andre endra nettverksinnstillingar eller VPN i det siste?",
+        label: "Endringar – nettverksinnstillingar eller VPN",
         agentMessage:
           "Hei Maren! Har du prøvd ein VPN-klient, gaming-DNS eller endra noko under nettverksinnstillingar nyleg?",
         userReply:
@@ -256,7 +256,7 @@ ola.nordmann@skule.no  RF-8841209     08:17 (FollowMe-2etg)`,
       },
       {
         id: "d2",
-        label: "Har du prøvd å kople til med ein annan nettlesar, til dømes Edge eller Firefox?",
+        label: "Nettlesar – test i Edge eller Firefox",
         agentMessage: "Skjer dette same i både Chrome og Edge?",
         userReply: "Ja, ingen av nettlesarane opnar nokon nettsider, heller ikkje Teams eller OneDrive.",
         helpful: true,
@@ -264,7 +264,7 @@ ola.nordmann@skule.no  RF-8841209     08:17 (FollowMe-2etg)`,
       },
       {
         id: "d3",
-        label: "Kva bakgrunnsbilete og skjermoppløysing bruker du?",
+        label: "Skjerm – bakgrunnsbilete og oppløysing",
         agentMessage: "Kva skjermoppløysing står PC-en din på?",
         userReply: "1920x1080, trur eg? Kvifor spør du om det?",
         helpful: false,
@@ -362,7 +362,7 @@ Address:  192.0.2.99
     dialogueOptions: [
       {
         id: "d1",
-        label: "Har du testa om du kan pinge LAB-PC-07 eller kople til andre labb-PC-ar?",
+        label: "Nettverkstest – ping og RDP mot andre labb-PC-ar",
         agentMessage:
           "Hei Henrik! Får du pinga `LAB-PC-07` frå kontor-PC-en din, og verkar RDP til `LAB-PC-06` ved sidan av?",
         userReply:
@@ -372,7 +372,7 @@ Address:  192.0.2.99
       },
       {
         id: "d2",
-        label: "Skjedde det noko spesielt med LAB-PC-07 før dette oppstod?",
+        label: "Historikk – omstart eller endringar på LAB-PC-07",
         agentMessage:
           "Har `LAB-PC-07` vore fråkopla nettet eller fått ny installasjon nyleg?",
         userReply:
@@ -382,7 +382,7 @@ Address:  192.0.2.99
       },
       {
         id: "d3",
-        label: "Kan du sjekke om skjermen på LAB-PC-07 er slått på?",
+        label: "Maskinvare – sjekk om skjermen på LAB-PC-07 er på",
         agentMessage: "Står straumknappen på skjermen til LAB-PC-07 på?",
         userReply: "Skjermen står i kvilemodus, men RDP treng jo ikkje fysisk skjerm.",
         helpful: false,
@@ -477,7 +477,7 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Kva einingar har du skule-e-posten eller Wi-Fi-et lagra på etter passordbytet?",
+        label: "Einingar – kvar er gammalt passord lagra?",
         agentMessage:
           "Hei Siri! Etter at du bytta passord på måndag – har du oppdatert det nye passordet på mobilen, iPad-en eller heime-PC-en også?",
         userReply:
@@ -487,7 +487,7 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
       },
       {
         id: "d2",
-        label: "Har du skrive passordet feil fleire gonger på tastaturet?",
+        label: "Tastatur – feiltasting av nytt passord",
         agentMessage: "Kan Caps Lock ha stått på då du logga inn i dag tidleg?",
         userReply:
           "Nei, eg skreiv rett på første forsøk, men fekk «Kontoen er låst» med éin gong før eg fekk prøve igjen.",
@@ -496,7 +496,7 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
       },
       {
         id: "d3",
-        label: "Kva farge er det på Outlook-ikonet på oppgåvelinja?",
+        label: "Grensesnitt – farge på Outlook-ikonet",
         agentMessage: "Ser Outlook-ikonet blått ut?",
         userReply: "Eg får jo ikkje eingong logga inn på Windows!",
         helpful: false,
@@ -596,7 +596,7 @@ Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Har du allereie klikka på lenkja eller skrive inn passordet?",
+        label: "Skadeomfang – klikka på lenkje eller skrive inn passord?",
         agentMessage:
           "Hei Knut! Ikkje klikk på lenkja! Kan du bekrefte om du har opna ho eller skrive inn brukarnamn/passord nokon stad?",
         userReply:
@@ -606,7 +606,7 @@ Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
       },
       {
         id: "d2",
-        label: "Kva står det nøyaktig i avsendaradressa (ikkje berre visningsnamnet)?",
+        label: "Avsendar – eksakt e-postadresse og domene",
         agentMessage:
           "Kan du halde musepeikaren over avsendaren og lese opp heile e-postadressa bak visningsnamnet?",
         userReply:
@@ -616,7 +616,7 @@ Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
       },
       {
         id: "d3",
-        label: "Kan du klikke på lenkja på mobilen i staden for å sjå kva side som kjem opp?",
+        label: "Test på mobil – opne lenkja på telefonen",
         agentMessage: "Prøv å opne lenkja i Safari på mobilen og send eit skjermbilete.",
         userReply: "Er det verkeleg trygt å opne ho på mobilen?",
         helpful: false,
@@ -707,7 +707,7 @@ ClickEvents       : 0 clicks recorded in Defender`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Har du lagt merke til om det kjem varsel om lite lagringsplass på C:?",
+        label: "Lagring – varsel om lite plass på C:",
         agentMessage:
           "Hei Thea! Kjem det opp varsel om lite ledig plass, eller har du mange videofiler og nedlastingar lagra lokalt på PC-en?",
         userReply:
@@ -717,7 +717,7 @@ ClickEvents       : 0 clicks recorded in Defender`,
       },
       {
         id: "d2",
-        label: "Kva feilkode eller tekst viser Windows Update når oppdateringa stoppar?",
+        label: "Feilmelding – eksakt feilkode i Windows Update",
         agentMessage: "Står det eit nummer eller ein tekst under Windows Update når ho feilar?",
         userReply:
           "Det står «We couldn't install updates because there isn't enough free disk space» og koden `0x80070070`.",
@@ -726,7 +726,7 @@ ClickEvents       : 0 clicks recorded in Defender`,
       },
       {
         id: "d3",
-        label: "Bruker du trådlause høyretelefonar medan du jobbar?",
+        label: "Tilbehør – bruk av trådlause høyretelefonar",
         agentMessage: "Er Bluetooth på med høyretelefonar kopla til?",
         userReply: "Ja, men dei verkar heilt fint.",
         helpful: false,
@@ -819,7 +819,7 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
     dialogueOptions: [
       {
         id: "d1",
-        label: "Bruker du kabelen som sit fast i dokken, eller ein eigen USB-C-kabel?",
+        label: "Kabel – original dokk-kabel eller eigen USB-C-kabel?",
         agentMessage:
           "Hei Joakim! Er dokken kopla til med den tjukke originale USB-C-kabelen frå dokken, eller ein annan USB-C-kabel du hadde i veska?",
         userReply:
@@ -829,7 +829,7 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
       },
       {
         id: "d2",
-        label: "Kva USB-C-port på venstre side av ThinkPad-en står kabelen i?",
+        label: "Portval – kva USB-C-port på ThinkPad-en blir brukt?",
         agentMessage:
           "Har ThinkPad-en din to USB-C-portar ved sidan av kvarandre, og kva symbol står ved porten du brukte?",
         userReply:
@@ -839,7 +839,7 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
       },
       {
         id: "d3",
-        label: "Har du prøvd å tørke støv av skjermflata?",
+        label: "Reingjering – tørke støv av skjermflata",
         agentMessage: "Kan det vere støv på sjølve skjermglaset?",
         userReply: "Nei, skjermen er rein og viser tydeleg «No HDMI/DP Signal».",
         helpful: false,

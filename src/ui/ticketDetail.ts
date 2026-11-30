@@ -11,7 +11,7 @@ import type {
   TicketStatus,
   WorkspaceTab,
 } from "../types/ticket.ts";
-import { esc } from "./escape.ts";
+import { esc, formatInlineCode } from "./escape.ts";
 
 export interface TicketDetailCallbacks {
   onTabChange: (tab: WorkspaceTab) => void;
@@ -43,7 +43,7 @@ function renderDialogueTab(
       (opt) => `
       <div class="chat-msg chat-agent">
         <div class="chat-author">Du (IT-Brukarstøtte)</div>
-        <div class="chat-bubble">${esc(opt.agentMessage)}</div>
+        <div class="chat-bubble">${formatInlineCode(opt.agentMessage)}</div>
       </div>
       <div class="chat-msg chat-user">
         <div class="chat-author">
@@ -52,8 +52,8 @@ function renderDialogueTab(
             ${opt.helpful ? "Nyttig avklaring" : "Lite relevant"}
           </span>
         </div>
-        <div class="chat-bubble">${esc(opt.userReply)}</div>
-        <div class="chat-pedagogy">${esc(opt.feedback)}</div>
+        <div class="chat-bubble">${formatInlineCode(opt.userReply)}</div>
+        <div class="chat-pedagogy">${formatInlineCode(opt.feedback)}</div>
       </div>
     `
     )
@@ -71,7 +71,7 @@ function renderDialogueTab(
               data-ask-dialogue="${esc(opt.id)}"
               ${isLocked ? "disabled" : ""}
             >
-              <span class="dialogue-choice-prefix">Spør:</span>
+              <span class="dialogue-choice-prefix">Tema:</span>
               <span>${esc(opt.label)}</span>
             </button>
           `
@@ -83,14 +83,14 @@ function renderDialogueTab(
       <div class="chat-thread" aria-live="polite">
         <div class="chat-msg chat-user">
           <div class="chat-author">${esc(ticket.requesterName)} · kl. ${esc(ticket.reportedAt)}</div>
-          <div class="chat-bubble">${esc(ticket.initialMessage)}</div>
+          <div class="chat-bubble">${formatInlineCode(ticket.initialMessage)}</div>
         </div>
         ${threadHtml}
       </div>
 
       <div class="question-picker">
-        <h3>Vel oppfølgingsspørsmål til brukaren</h3>
-        <p class="section-lead">Gode avklaringsspørsmål gir deg spor før du køyrer diagnosekommandoar.</p>
+        <h3>Vel kva du vil avklare med brukaren</h3>
+        <p class="section-lead">Vel eit tema under – chatten viser korleis du formulerer spørsmålet høfleg og tydeleg til brukaren.</p>
         <div class="question-list">
           ${questionButtons}
         </div>
@@ -132,7 +132,7 @@ function renderDiagnoseTab(
             <pre class="terminal-output"><code>${esc(tool.output)}</code></pre>
             <div class="tool-finding ${tool.keyFinding ? "is-key" : ""}">
               <strong>${tool.keyFinding ? "Viktig funn:" : "Observasjon:"}</strong>
-              <span>${esc(tool.summaryHint)}</span>
+              <span>${formatInlineCode(tool.summaryHint)}</span>
             </div>
           `
               : ""
@@ -201,7 +201,7 @@ function renderScoreSummary(
       </div>
 
       <ul class="score-feedback-list">
-        ${score.feedback.map((item) => `<li>${esc(item)}</li>`).join("")}
+        ${score.feedback.map((item) => `<li>${formatInlineCode(item)}</li>`).join("")}
       </ul>
     </section>
   `;
@@ -227,8 +227,8 @@ function renderResolutionTab(
             ${isLocked ? "disabled" : ""}
           />
           <div class="resolution-body">
-            <div class="resolution-title">${esc(opt.title)}</div>
-            <div class="resolution-desc">${esc(opt.description)}</div>
+            <div class="resolution-title">${formatInlineCode(opt.title)}</div>
+            <div class="resolution-desc">${formatInlineCode(opt.description)}</div>
           </div>
         </label>
       `;

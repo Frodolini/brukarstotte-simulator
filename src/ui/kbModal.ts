@@ -1,5 +1,5 @@
 import type { KbArticle } from "../types/ticket.ts";
-import { esc } from "./escape.ts";
+import { esc, formatInlineCode } from "./escape.ts";
 
 export interface KbModalState {
   isOpen: boolean;
@@ -68,20 +68,20 @@ export function renderKbModal(
           ${activeArticle.tags.map((tag) => `<span class="kb-tag">#${esc(tag)}</span>`).join("")}
         </div>
         <h3>${esc(activeArticle.title)}</h3>
-        <p class="kb-summary">${esc(activeArticle.summary)}</p>
+        <p class="kb-summary">${formatInlineCode(activeArticle.summary)}</p>
 
         <h4>Typiske symptom</h4>
         <ul class="kb-list">
-          ${activeArticle.symptoms.map((s) => `<li>${esc(s)}</li>`).join("")}
+          ${activeArticle.symptoms.map((s) => `<li>${formatInlineCode(s)}</li>`).join("")}
         </ul>
 
         <h4>Feilsøking og løysingssteg</h4>
         <ol class="kb-list">
-          ${activeArticle.steps.map((step) => `<li>${esc(step)}</li>`).join("")}
+          ${activeArticle.steps.map((step) => `<li>${formatInlineCode(step)}</li>`).join("")}
         </ol>
 
         <div class="kb-prevention">
-          <strong>Førebygging:</strong> ${esc(activeArticle.prevention)}
+          <strong>Førebygging:</strong> ${formatInlineCode(activeArticle.prevention)}
         </div>
 
         ${
