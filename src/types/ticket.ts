@@ -96,6 +96,7 @@ export interface TicketProgress {
 
 export interface ShiftState {
   version: 1;
+  studentName: string;
   shiftStartedAtIso: string;
   elapsedSeconds: number;
   selectedTicketId: string;

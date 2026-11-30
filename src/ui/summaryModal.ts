@@ -5,6 +5,8 @@ import { esc } from "./escape.ts";
 
 export interface SummaryModalCallbacks {
   onClose: () => void;
+  onStudentNameChange: (name: string) => void;
+  onPrintReport: () => void;
   onDownloadReport: () => void;
   onResetShift: () => void;
 }
@@ -44,10 +46,15 @@ export function renderSummaryModal(
             : "Overskriden"
           : "—";
 
+      const noteText = p?.closureNote.trim() ?? "";
+
       return `
         <tr>
           <td><strong>${esc(ticket.id)}</strong></td>
-          <td>${esc(ticket.title)}</td>
+          <td>
+            <div>${esc(ticket.title)}</div>
+            ${noteText ? `<div class="summary-note">Notat: ${esc(noteText)}</div>` : ""}
+          </td>
           <td><span class="badge status-badge status-${esc(status)}">${esc(statusLabel(status))}</span></td>
           <td>${esc(optimalText)}</td>
           <td>${esc(slaText)}</td>
@@ -57,18 +64,54 @@ export function renderSummaryModal(
     })
     .join("");
 
+  const displayName = state.studentName.trim() || "Ikkje fylt ut";
+  const todayFormatted = new Date().toLocaleDateString("nn-NO", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+
   container.innerHTML = `
     <div class="modal-backdrop" data-summary-backdrop="true">
       <div class="modal-dialog modal-lg" role="dialog" aria-modal="true" aria-labelledby="summary-modal-title">
         <div class="modal-header">
           <div>
-            <h2 id="summary-modal-title">Skiftrapport og vurdering</h2>
+            <h2 id="summary-modal-title">Skiftrapport og skiftbevis</h2>
             <p class="modal-subtitle">Skifttid så langt: ${esc(formatDuration(state.elapsedSeconds))} · ${esc(gradedTickets.length)} vurderte saker (ØVING-01 tel ikkje)</p>
           </div>
           <button type="button" class="btn btn-secondary" id="summary-close-btn">Lukk</button>
         </div>
 
         <div class="summary-body">
+          <div class="summary-name-row">
+            <label for="summary-student-name">Fornamn (på skiftbeviset):</label>
+            <input
+              id="summary-student-name"
+              type="text"
+              class="input-control"
+              maxlength="40"
+              autocomplete="given-name"
+              placeholder="Skriv inn fornamnet ditt (t.d. Ola)"
+              value="${esc(state.studentName)}"
+            />
+          </div>
+
+          <div class="cert-header">
+            <div class="cert-stripe"></div>
+            <div class="cert-top">
+              <div>
+                <div class="cert-eyebrow">Stord vidaregåande skule · IM-Stord</div>
+                <h3 class="cert-title">Skiftbevis – Brukarstøtte-Simulatoren</h3>
+              </div>
+              <div class="cert-meta">
+                <div><strong>Dato:</strong> ${esc(todayFormatted)}</div>
+                <div><strong>Skifttid:</strong> ${esc(formatDuration(state.elapsedSeconds))}</div>
+              </div>
+            </div>
+            <div class="cert-student">
+              Elev: <strong id="cert-student-name">${esc(displayName)}</strong>
+            </div>
+          </div>
           <div class="summary-kpi-grid">
             <div class="summary-kpi">
               <span>Løyste saker</span>
@@ -115,9 +158,14 @@ export function renderSummaryModal(
             <button type="button" class="btn btn-danger-outline" id="summary-reset-btn">
               Start nytt skift (nullstill alt)
             </button>
-            <button type="button" class="btn btn-primary" id="summary-download-btn">
-              Last ned skiftrapport (JSON)
-            </button>
+            <div class="summary-footer-actions">
+              <button type="button" class="btn btn-secondary" id="summary-download-btn">
+                Last ned JSON
+              </button>
+              <button type="button" class="btn btn-primary" id="summary-print-btn">
+                Skriv ut / lagre PDF
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -128,6 +176,19 @@ export function renderSummaryModal(
     if (e.target === e.currentTarget) callbacks.onClose();
   });
   container.querySelector("#summary-close-btn")?.addEventListener("click", callbacks.onClose);
+
+  const nameInput = container.querySelector<HTMLInputElement>("#summary-student-name");
+  const certNameEl = container.querySelector<HTMLElement>("#cert-student-name");
+  nameInput?.addEventListener("input", () => {
+    callbacks.onStudentNameChange(nameInput.value);
+    if (certNameEl) {
+      certNameEl.textContent = nameInput.value.trim() || "Ikkje fylt ut";
+    }
+  });
+
+  container
+    .querySelector("#summary-print-btn")
+    ?.addEventListener("click", callbacks.onPrintReport);
   container
     .querySelector("#summary-download-btn")
     ?.addEventListener("click", callbacks.onDownloadReport);

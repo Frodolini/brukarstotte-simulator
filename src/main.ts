@@ -15,6 +15,7 @@ import {
   saveShiftState,
   selectResolution,
   selectTicket,
+  setStudentName,
   setTicketStatus,
   updateDocumentation,
 } from "./engine/state.ts";
@@ -303,6 +304,13 @@ function renderSummary(): void {
     onClose: () => {
       isSummaryOpen = false;
       renderSummary();
+    },
+    onStudentNameChange: (name) => {
+      setStudentName(state, name);
+      saveShiftState(state);
+    },
+    onPrintReport: () => {
+      window.print();
     },
     onDownloadReport: downloadShiftReport,
     onResetShift: () => {

@@ -13,6 +13,15 @@ import { computeShiftSummary, evaluateTicketScore } from "./scoring.ts";
 
 export const STORAGE_KEY = "brukarstotte-sim-v1";
 export const THEME_STORAGE_KEY = "brukarstotte-sim-tema";
+const SHARED_NAME_KEY = "kode101-namn";
+
+function loadFallbackStudentName(): string {
+  try {
+    return (localStorage.getItem(SHARED_NAME_KEY) ?? "").trim().slice(0, 40);
+  } catch {
+    return "";
+  }
+}
 
 const PRIORITY_RANK: Record<Priority, number> = {
   Kritisk: 4,
@@ -49,6 +58,7 @@ export function createDefaultState(tickets: Ticket[] = TICKETS): ShiftState {
 
   return {
     version: 1,
+    studentName: loadFallbackStudentName(),
     shiftStartedAtIso: new Date().toISOString(),
     elapsedSeconds: 0,
     selectedTicketId: firstId,
@@ -99,6 +109,10 @@ export function loadShiftState(tickets: Ticket[] = TICKETS): ShiftState {
 
     return {
       version: 1,
+      studentName:
+        typeof parsed.studentName === "string"
+          ? parsed.studentName.slice(0, 40)
+          : base.studentName,
       shiftStartedAtIso:
         typeof parsed.shiftStartedAtIso === "string"
           ? parsed.shiftStartedAtIso
@@ -258,6 +272,10 @@ export function reopenTicket(state: ShiftState, ticketId: string): void {
   progress.score = null;
 }
 
+export function setStudentName(state: ShiftState, name: string): void {
+  state.studentName = name.slice(0, 40);
+}
+
 export function resetSingleTicket(state: ShiftState, ticketId: string): void {
   state.progressByTicket[ticketId] = {
     ...createInitialProgress(),
@@ -336,6 +354,7 @@ export function buildShiftReportJson(state: ShiftState, tickets: Ticket[]): stri
   const summary = computeShiftSummary(tickets, state.progressByTicket);
   const report = {
     applikasjon: "Brukarstøtte-Simulatoren – IM-Stord",
+    elevNamn: state.studentName.trim() || null,
     eksportertTidspunkt: new Date().toISOString(),
     skiftStart: state.shiftStartedAtIso,
     skiftTidSekund: state.elapsedSeconds,

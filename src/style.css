@@ -1303,6 +1303,191 @@ body {
   gap: 0.2rem;
 }
 
+/* Shift Certificate & Print */
+.summary-name-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.summary-name-row label {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.summary-name-row .input-control {
+  flex: 1 1 220px;
+  max-width: 320px;
+}
+
+.cert-header {
+  border: 2px solid var(--brand);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--surface-alt);
+}
+
+.cert-stripe {
+  height: 8px;
+  background: var(--brand);
+}
+
+.cert-top {
+  padding: 0.75rem 1rem 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1rem;
+}
+
+.cert-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--brand);
+}
+
+.cert-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.15rem;
+}
+
+.cert-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+.cert-student {
+  padding: 0.4rem 1rem 0.75rem;
+  font-size: 0.96rem;
+}
+
+.summary-note {
+  margin-top: 0.2rem;
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
+.summary-footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #16221a !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .topbar,
+  .helpdesk-layout,
+  #kb-modal-root,
+  .modal-header,
+  .summary-name-row,
+  .summary-footer {
+    display: none !important;
+  }
+
+  #summary-modal-root {
+    display: block !important;
+  }
+
+  .modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .modal-dialog {
+    max-width: none !important;
+    max-height: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #16221a !important;
+    overflow: visible !important;
+  }
+
+  .summary-body {
+    padding: 0 !important;
+    overflow: visible !important;
+    gap: 0.75rem !important;
+  }
+
+  .cert-header,
+  .cert-stripe,
+  .summary-grade-box,
+  .summary-kpi,
+  .summary-table th,
+  .badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .cert-header {
+    background: #f8faf8 !important;
+    border-color: #2e7d32 !important;
+  }
+
+  .cert-stripe {
+    background: #2e7d32 !important;
+  }
+
+  .cert-eyebrow,
+  .summary-grade-title {
+    color: #1b5e20 !important;
+  }
+
+  .summary-kpi,
+  .summary-table th {
+    background: #f3f6f4 !important;
+    color: #16221a !important;
+    border-color: #d8e2dc !important;
+  }
+
+  .summary-kpi strong {
+    color: #16221a !important;
+  }
+
+  .summary-grade-box {
+    background: #e8f5e9 !important;
+    border-color: #a5d6a7 !important;
+    color: #16221a !important;
+  }
+
+  .cert-meta,
+  .summary-note {
+    color: #445349 !important;
+  }
+
+  .summary-table-wrap,
+  .summary-table th,
+  .summary-table td {
+    border-color: #d8e2dc !important;
+  }
+
+  .cert-header,
+  .summary-grade-box,
+  .summary-table tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 @media (max-width: 960px) {
   .helpdesk-layout {
     grid-template-columns: 1fr;
