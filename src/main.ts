@@ -70,7 +70,7 @@ let isSummaryOpen = false;
 appRoot.innerHTML = `
   <header class="topbar">
     <div class="topbar-brand">
-      <a class="topbar-back" href="https://frodolini.github.io/">← Sandkassa</a>
+      <a class="topbar-back" href="https://imstord.no/">← Sandkassa</a>
       <div class="brand-mark" aria-hidden="true">IM</div>
       <div>
         <div class="brand-title">Brukarstøtte-Simulatoren</div>
