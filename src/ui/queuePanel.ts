@@ -28,7 +28,7 @@ function priorityClass(priority: Priority): string {
       return "prio-hog";
     case "Normal":
       return "prio-normal";
-    case "Lav":
+    case "Låg":
       return "prio-lav";
   }
 }
@@ -131,6 +131,7 @@ export function renderQueuePanel(
         <h2>Sakskø</h2>
         <span class="queue-resolved-pill">${esc(gradedResolvedCount)} / ${esc(gradedTickets.length)} løyst</span>
       </div>
+      <p class="queue-hint">Prioritet = kor mange som er råka, og kor mykje det hastar. Ta dei viktigaste sakene først. Øv meir i <a href="https://imstord.no/itil-labben.html">ITIL-labben</a>.</p>
       <div class="queue-controls">
         <label class="sr-only" for="queue-search-input">Søk i sakskø</label>
         <input
@@ -146,7 +147,7 @@ export function renderQueuePanel(
           <option value="Kritisk" ${state.priorityFilter === "Kritisk" ? "selected" : ""}>Kritisk</option>
           <option value="Høg" ${state.priorityFilter === "Høg" ? "selected" : ""}>Høg</option>
           <option value="Normal" ${state.priorityFilter === "Normal" ? "selected" : ""}>Normal</option>
-          <option value="Lav" ${state.priorityFilter === "Lav" ? "selected" : ""}>Lav</option>
+          <option value="Låg" ${state.priorityFilter === "Låg" ? "selected" : ""}>Låg</option>
         </select>
       </div>
       <div class="status-filter-row" role="group" aria-label="Filtrer på status">
@@ -162,7 +163,7 @@ export function renderQueuePanel(
           .join("")}
       </div>
     </div>
-    <div class="queue-list" role="list">
+    <div class="queue-list">
       ${listMarkup}
     </div>
   `;

@@ -1,6 +1,6 @@
 export type TicketStatus = "ny" | "paagar" | "ventar" | "loyst";
 
-export type Priority = "Lav" | "Normal" | "Høg" | "Kritisk";
+export type Priority = "Låg" | "Normal" | "Høg" | "Kritisk";
 
 export type WorkspaceTab = "samtale" | "diagnose" | "loysing";
 

@@ -47,6 +47,8 @@ export function evaluateTicketScore(
     feedback.push("Tips: Still oppklarande spørsmål til brukaren før du konkluderer.");
   } else if (unhelpfulAsked > 0) {
     feedback.push("Hugs å halde samtalen fokusert på symptom og kontekst som faktisk hjelper feilsøkinga.");
+  } else {
+    feedback.push("Gode spørsmål, men det var meir å finne ut av brukaren før du gjekk vidare.");
   }
 
   // 2. Diagnoseverktøy (0–25 poeng)

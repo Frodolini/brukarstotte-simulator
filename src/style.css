@@ -16,7 +16,7 @@
 
   --danger: #c62828;
   --danger-soft: #fdecea;
-  --warn: #b26a00;
+  --warn: #875000;
   --warn-soft: #fff4e5;
   --info: #1565c0;
   --info-soft: #e8f1fb;
@@ -305,8 +305,8 @@ body {
 }
 
 .filter-chip.is-active {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: #2e7d32;
+  border-color: #2e7d32;
   color: #ffffff;
 }
 
@@ -568,8 +568,8 @@ body {
 }
 
 .tab-btn.is-active {
-  background: var(--brand);
-  border-color: var(--brand);
+  background: #2e7d32;
+  border-color: #2e7d32;
   color: #ffffff;
 }
 
@@ -581,7 +581,7 @@ body {
 }
 
 .tab-btn.is-active .tab-count {
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.22);
   color: #ffffff;
 }
 
@@ -978,7 +978,7 @@ body {
 }
 
 .btn-primary {
-  background: var(--brand);
+  background: #2e7d32;
   color: #ffffff;
 }
 
@@ -1525,4 +1525,18 @@ body {
     border-bottom: 1px solid var(--border);
     max-height: 180px;
   }
+}
+
+.queue-hint {
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.workspace-panel:focus {
+  outline: none;
+}
+
+.queue-hint a {
+  color: var(--brand);
 }

@@ -17,6 +17,7 @@ import {
   selectTicket,
   setStudentName,
   setTicketStatus,
+  shiftHasStarted,
   updateDocumentation,
 } from "./engine/state.ts";
 import { renderKbModal, type KbModalState } from "./ui/kbModal.ts";
@@ -111,7 +112,9 @@ function updateThemeButtonLabel(): void {
 }
 
 function updateClockDisplay(): void {
-  shiftClockEl.textContent = `Skifttid: ${formatDuration(state.elapsedSeconds)}`;
+  shiftClockEl.textContent = shiftHasStarted(state)
+    ? `Skifttid: ${formatDuration(state.elapsedSeconds)}`
+    : "Klokka startar med første sak";
 }
 
 function getSelectedTicket() {
@@ -131,8 +134,13 @@ function renderQueue(restoreSearchFocus = false): void {
     onSelectTicket: (ticketId) => {
       selectTicket(state, ticketId);
       saveShiftState(state);
+      updateClockDisplay();
       renderQueue();
       renderWorkspace();
+      // På mobil ligg saka under køen, så vis ho med ein gong
+      if (window.matchMedia("(max-width: 960px)").matches) {
+        workspaceEl.scrollIntoView({ block: "start" });
+      }
     },
     onStatusFilterChange: (filter) => {
       state.statusFilter = filter;
@@ -162,7 +170,27 @@ function renderQueue(restoreSearchFocus = false): void {
   }
 }
 
+const FOCUS_ATTRS = ["data-tab", "data-ask-dialogue", "data-run-tool", "value", "id"];
+
+/** Arbeidsområdet blir teikna på nytt etter kvart val. Hugs kva som hadde fokus. */
+function focusSelector(): string | null {
+  const active = document.activeElement;
+  if (!active || !workspaceEl.contains(active)) return null;
+  const attr = FOCUS_ATTRS.find((name) => active.getAttribute(name));
+  return attr ? `[${attr}="${CSS.escape(active.getAttribute(attr) ?? "")}"]` : ".workspace-panel";
+}
+
 function renderWorkspace(): void {
+  const refocus = focusSelector();
+  drawWorkspace();
+  if (!refocus) return;
+  const next = workspaceEl.querySelector<HTMLElement>(`${refocus}:not(:disabled)`);
+  const panel = workspaceEl.querySelector<HTMLElement>(".workspace-panel");
+  if (!next && panel) panel.tabIndex = -1;
+  (next ?? panel)?.focus({ preventScroll: true });
+}
+
+function drawWorkspace(): void {
   const ticket = getSelectedTicket();
   renderTicketDetail(workspaceEl, state, ticket, KNOWLEDGE_BASE, {
     onTabChange: (tab) => {
@@ -372,6 +400,7 @@ renderWorkspace();
 
 // 1-second shift timer
 window.setInterval(() => {
+  if (!shiftHasStarted(state)) return;
   state.elapsedSeconds += 1;
   if (state.elapsedSeconds % 5 === 0) {
     saveShiftState(state);

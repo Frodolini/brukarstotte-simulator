@@ -65,7 +65,7 @@ export function renderSummaryModal(
     .join("");
 
   const displayName = state.studentName.trim() || "Ikkje fylt ut";
-  const todayFormatted = new Date().toLocaleDateString("nn-NO", {
+  const todayFormatted = new Date().toLocaleDateString(["nn-NO", "nb-NO"], {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -136,7 +136,7 @@ export function renderSummaryModal(
             <p>${esc(summary.summaryFeedback)}</p>
           </div>
 
-          <div class="summary-table-wrap">
+          <div class="summary-table-wrap" tabindex="0" role="region" aria-label="Oversikt over sakene">
             <table class="summary-table">
               <thead>
                 <tr>

@@ -26,6 +26,25 @@ export interface TicketDetailCallbacks {
   onOpenKb: (articleId?: string) => void;
 }
 
+/**
+ * Viser svaralternativa i tilfeldig rekkjefølgje, så rett svar ikkje står fast på same plass.
+ * Rekkjefølgja er stabil til sida blir lasta på nytt. Lagra svar brukar id, ikkje plass.
+ */
+const shuffleCache = new Map<string, string[]>();
+function shuffled<T extends { id: string }>(cacheKey: string, items: T[]): T[] {
+  let order = shuffleCache.get(cacheKey);
+  if (!order) {
+    order = items.map((item) => item.id);
+    for (let i = order.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    shuffleCache.set(cacheKey, order);
+  }
+  const rank = order;
+  return [...items].sort((a, b) => rank.indexOf(a.id) - rank.indexOf(b.id));
+}
+
 function renderDialogueTab(
   ticket: Ticket,
   progress: TicketProgress
@@ -35,7 +54,7 @@ function renderDialogueTab(
     .map((id) => ticket.dialogueOptions.find((o) => o.id === id))
     .filter((o): o is NonNullable<typeof o> => Boolean(o));
 
-  const remainingOptions = ticket.dialogueOptions.filter(
+  const remainingOptions = shuffled(`${ticket.id}-d`, ticket.dialogueOptions).filter(
     (o) => !progress.askedDialogueIds.includes(o.id)
   );
 
@@ -107,7 +126,7 @@ function renderDiagnoseTab(
   const isLocked = progress.status === "loyst";
   const ranCount = progress.ranToolIds.length;
 
-  const toolsHtml = ticket.diagnosticTools
+  const toolsHtml = shuffled(`${ticket.id}-t`, ticket.diagnosticTools)
     .map((tool) => {
       const hasRun = progress.ranToolIds.includes(tool.id);
       return `
@@ -130,7 +149,7 @@ function renderDiagnoseTab(
           ${
             hasRun
               ? `
-            <pre class="terminal-output"><code>${esc(tool.output)}</code></pre>
+            <pre class="terminal-output" tabindex="0"><code>${esc(tool.output)}</code></pre>
             <div class="tool-finding ${tool.keyFinding ? "is-key" : ""}">
               <strong>${tool.keyFinding ? "Viktig funn:" : "Observasjon:"}</strong>
               <span>${formatInlineCode(tool.summaryHint)}</span>
@@ -199,7 +218,7 @@ function renderScoreSummary(
           <strong>${esc(score.resolutionPoints)} / 40</strong>
         </div>
         <div class="score-metric">
-          <span>Dokumentasjon & KB</span>
+          <span>Dokumentasjon &amp; KB</span>
           <strong>${esc(score.documentationPoints)} / 15</strong>
         </div>
         <div class="score-metric">
@@ -222,7 +241,7 @@ function renderResolutionTab(
 ): string {
   const isLocked = progress.status === "loyst";
 
-  const resolutionCards = ticket.resolutionOptions
+  const resolutionCards = shuffled(`${ticket.id}-r`, ticket.resolutionOptions)
     .map((opt) => {
       const checked = progress.selectedResolutionId === opt.id;
       return `
@@ -427,7 +446,7 @@ export function renderTicketDetail(
       <h1 class="ticket-title">${esc(ticket.title)}</h1>
 
       <div class="ticket-meta-grid">
-        <div><span class="meta-label">Innmelder:</span> ${esc(ticket.requesterName)} (${esc(ticket.requesterRole)})</div>
+        <div><span class="meta-label">Innmeldar:</span> ${esc(ticket.requesterName)} (${esc(ticket.requesterRole)})</div>
         <div><span class="meta-label">Eining / system:</span> ${esc(ticket.device)}</div>
         <div><span class="meta-label">Innmeldt:</span> kl. ${esc(ticket.reportedAt)}</div>
       </div>
@@ -463,7 +482,7 @@ export function renderTicketDetail(
         class="tab-btn ${state.activeTab === "loysing" ? "is-active" : ""}"
         data-tab="loysing"
       >
-        3. Løysing & dokumentasjon
+        3. Løysing &amp; dokumentasjon
         ${
           progress.status === "loyst" && progress.score
             ? `<span class="tab-count is-done">${esc(progress.score.total)}p</span>`

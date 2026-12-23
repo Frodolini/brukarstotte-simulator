@@ -27,7 +27,7 @@ const PRIORITY_RANK: Record<Priority, number> = {
   Kritisk: 4,
   Høg: 3,
   Normal: 2,
-  Lav: 1,
+  Låg: 1,
 };
 
 export function createInitialProgress(): TicketProgress {
@@ -156,7 +156,7 @@ function isValidStatusFilter(value: unknown): value is StatusFilter {
 function isValidPriorityFilter(value: unknown): value is PriorityFilter {
   return (
     value === "Alle" ||
-    value === "Lav" ||
+    value === "Låg" ||
     value === "Normal" ||
     value === "Høg" ||
     value === "Kritisk"
@@ -270,6 +270,17 @@ export function reopenTicket(state: ShiftState, ticketId: string): void {
   progress.status = "paagar";
   progress.resolvedAtElapsedSec = null;
   progress.score = null;
+}
+
+/**
+ * Skiftklokka startar når eleven opnar den første saka som tel. Slik brukar ikkje
+ * øvingssaka opp SLA-tida på dei andre sakene.
+ */
+export function shiftHasStarted(state: ShiftState, tickets: Ticket[] = TICKETS): boolean {
+  return (
+    state.elapsedSeconds > 0 ||
+    tickets.some((t) => !t.isTraining && state.progressByTicket[t.id]?.openedAtElapsedSec !== null)
+  );
 }
 
 export function setStudentName(state: ShiftState, name: string): void {

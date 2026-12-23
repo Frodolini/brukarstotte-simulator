@@ -48,27 +48,28 @@ export const TICKETS: Ticket[] = [
     diagnosticTools: [
       {
         id: "t1",
-        command: "Get-AudioDevice -List | Select-Object Type, Default, Name",
+        command: "Innstillingar → System → Lyd",
         title: "Sjekk standard lyd- og mikrofoneining i Windows",
         category: "Maskinvare",
-        output: `Type       Default  Name
-----       -------  ----
-Playback   True     DELL P2723D (NVIDIA High Definition Audio / HDMI)
-Playback   False    Jabra Evolve2 40 (USB Headset)
-Recording  True     Microphone Array (Realtek, lokk lukka)
-Recording  False    Jabra Evolve2 40 (USB Headset)`,
+        output: `Vel kvar lyden skal spelast av:
+  (x) DELL P2723D (NVIDIA High Definition Audio, HDMI)
+  ( ) Jabra Evolve2 40
+
+Vel eining for innspeling:
+  (x) Mikrofonrekkje (Realtek, innebygd i PC-en)
+  ( ) Jabra Evolve2 40`,
         keyFinding: true,
         summaryHint:
-          "Windows har skifta standard lydutgang til HDMI-skjermen (`DELL P2723D`) utan høgtalar, og mikrofon står på innebygd array i staden for Jabra-hovudsettet.",
+          "Windows har skifta standard lydutgang til HDMI-skjermen (`DELL P2723D`) utan høgtalar, og mikrofonen står på den innebygde i staden for Jabra-hovudsettet.",
       },
       {
         id: "t2",
-        command: "Get-TeamsAudioSettings -User sofie.lind",
+        command: "Teams → Innstillingar → Einingar",
         title: "Kontroller vald høgtalar og mikrofon i Teams",
         category: "System",
-        output: `SpeakerDevice    : System Default (DELL P2723D HDMI)
-MicrophoneDevice : System Default (Realtek Microphone Array)
-TestCallStatus   : Ready`,
+        output: `Høgtalar  : Standard for systemet (DELL P2723D)
+Mikrofon  : Standard for systemet (Realtek)
+Testanrop : Klar til å køyre`,
         keyFinding: true,
         summaryHint: "Teams følgjer systemstandard og brukar feil høgtalar og mikrofon.",
       },
@@ -87,33 +88,39 @@ TcpTestSucceeded : True`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Vel `Jabra Evolve2 40` som standard lyd og mikrofon i Windows/Teams og køyr eit testanrop",
+        title: "Vel `Jabra Evolve2 40` som høgtalar og mikrofon, og køyr eit testanrop",
         description:
-          "Byt standard avspeling og innspeling frå HDMI-skjermen tilbake til `Jabra Evolve2 40` i Windows og Teams-innstillingane, og stadfest med brukaren.",
+          "Byt lydeining frå HDMI-skjermen til hovudsettet, og spør Sofie om lyden verkar.",
         isOptimal: true,
         feedback:
           "Flott jobba på øvingssaka! Dette er akkurat arbeidsflyten du skal bruke på dei 8 neste sakene òg.",
       },
       {
         id: "r2",
-        title: "Reinstaller Microsoft Teams og slett Office-profilen til brukaren",
-        description: "Avinstaller Teams og set opp alt på nytt før møtet.",
+        title: "Installer Microsoft Teams på nytt, så lydinnstillingane blir nullstilte",
+        description:
+          "Avinstaller Teams, last ned siste versjon og logg Sofie inn att før møtet startar om nokre minutt.",
         isOptimal: false,
-        feedback: "Altfor tregt og unødvendig når det berre er feil lydenheit som er vald.",
+        feedback:
+          "For tregt, og det løyser ikkje feilen: Teams følgjer valet i Windows, og der er det skjermen som er vald.",
       },
       {
         id: "r3",
-        title: "Trekk ut HDMI-kabelen så brukaren ikkje får vist bilete i møterommet",
-        description: "Fjern HDMI-tilkoplinga utan å endre lydval.",
+        title: "Trekk ut HDMI-kabelen, så Windows går tilbake til den gamle lydeininga",
+        description:
+          "Kopla frå storskjermen og la Sofie køyre møtet berre på skjermen til den berbare PC-en.",
         isOptimal: false,
-        feedback: "Ikkje ei god løysing: då mistar ho storskjermen i møtet.",
+        feedback:
+          "Lyden kjem nok tilbake, men Sofie mistar storskjermen. Byt heller lydeining, så får ho begge delar.",
       },
       {
         id: "r4",
-        title: "Bestill nytt hovudsett fordi Jabra-eininga truleg er øydelagd",
-        description: "Opprett garantiordre på nytt USB-hovudsett.",
+        title: "Byt ut Jabra-hovudsettet med eit nytt frå lageret og test på nytt",
+        description:
+          "Hent eit anna USB-hovudsett, plugg det i og be Sofie bruke det i staden gjennom heile møtet.",
         isOptimal: false,
-        feedback: "Feil: Hovudsettet verkar fint, det var berre ikkje vald som standardeining.",
+        feedback:
+          "Hovudsettet er ikkje øydelagt. Det verka for ti minutt sidan og er berre ikkje vald som lydeining.",
       },
     ],
   },
@@ -205,48 +212,54 @@ Running  Spooler            Print Spooler`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Restart Print Spooler og legg til WSD-skrivar på nytt",
-        description: "Stopp og start `Spooler`, slett skrivaren og søk han opp automatisk via WSD.",
+        title: "Start Print Spooler på nytt og legg til skrivaren att med automatisk søk",
+        description:
+          "Slett skrivaren på PC-en til Ingrid og la Windows finne han på nytt via WSD, så ho får skrive ut før timen.",
         isOptimal: false,
-        feedback: "Midlertidig lappverk: WSD kan bryte saman att neste gong skrivaren får ny IP frå DHCP.",
+        feedback:
+          "Verkar kanskje i dag, men skrivaren får ein ny WSD-port. Neste gong han får ny IP, er feilen tilbake.",
       },
       {
         id: "r2",
         title: "Lag DHCP-reservasjon og byt til Standard TCP/IP-port med fast IP",
         description:
-          "Reserver fast IP (`10.20.30.85`) på MAC-adressa i DHCP, og konfigurer skrivaren med Standard TCP/IP-port i staden for WSD.",
+          "Reserver `10.20.30.85` på MAC-adressa til skrivaren, start han på nytt og byt port på PC-ane.",
         isOptimal: true,
         feedback:
-          "Helt rett! Med DHCP-reservasjon og Standard TCP/IP-port held skrivaren stabil adresse også etter straumbrot og omstartar.",
+          "Heilt rett! Med DHCP-reservasjon og Standard TCP/IP-port har skrivaren same adresse også etter straumbrot og omstart.",
       },
       {
         id: "r3",
-        title: "Deaktiver Windows Defender Firewall på lærar-PC-ane",
-        description: "Slå av brannmuren slik at WSD-pakkar ikkje blir stoppa.",
+        title: "Opne for WSD i brannmuren på lærar-PC-ane, så skrivaren blir funnen att",
+        description:
+          "Legg til ein regel for innkomande WSD-trafikk på alle PC-ane på lærarrommet og test utskrift på nytt.",
         isOptimal: false,
-        feedback: "Farleg og feil: Brannmuren var ikkje årsaka, og å slå han av svekkjer tryggleiken.",
+        feedback:
+          "Brannmuren er ikkje endra. Det som er nytt, er at skrivaren har fått ei anna IP-adresse etter straumbrotet.",
       },
       {
         id: "r4",
-        title: "Installer ny skjerm- og brikkesettdrivar på PC-en til Ingrid",
-        description: "Køyr drivaroppdatering på klienten og be henne starte om.",
+        title: "Installer siste skrivardrivar frå Ricoh på PC-en til Ingrid og start om att",
+        description:
+          "Last ned drivaren frå Ricoh, avinstaller den gamle og køyr ei testutskrift etter omstart av PC-en.",
         isOptimal: false,
-        feedback: "Ikkje relevant: Problemet gjeld fleire brukarar og ligg i IP-/portoppsettet til skrivaren.",
+        feedback:
+          "Kollegaen har same feil, så det ligg ikkje i drivaren på éin PC. Porten peikar til feil adresse.",
       },
     ],
   },
   {
     id: "INC-2042",
-    title: "Elev får ikkje utskrift på Follow-Me-skrivaren frå eigen bærbar PC",
+    title: "Elev får ikkje utskrift på Follow-Me-skrivaren frå eigen berbar PC",
     category: "Utskrift",
-    priority: "Normal",
-    slaMinutes: 30,
+    priority: "Låg",
+    slaMinutes: 45,
     requesterName: "Ola Nordmann",
     requesterRole: "Elev, Vg2 IM",
-    device: "Privat bærbar (BYOD, Windows 11) → Follow-Me-kø",
+    device: "Privat berbar (BYOD, Windows 11) → Follow-Me-kø",
     reportedAt: "08:19",
     initialMessage:
-      "Hei! Eg prøver å skrive ut ei oppgåve frå min eigen bærbare PC til Follow-Me-skrivaren i gangen. Det ser ut som det blir sendt på PC-en, men når eg legg elevkortet på lesaren står det berre «Ingen dokument i kø».",
+      "Hei! Eg prøver å skrive ut ei oppgåve frå min eigen berbare PC til Follow-Me-skrivaren i gangen. Det ser ut som det blir sendt på PC-en, men når eg legg elevkortet på lesaren står det berre «Ingen dokument i kø».",
     kbArticleId: "KB-102",
     dialogueOptions: [
       {
@@ -281,7 +294,7 @@ Running  Spooler            Print Spooler`,
     diagnosticTools: [
       {
         id: "t1",
-        command: "PaperCut-Admin: Get-PrintQueueJobs -Printer 'FollowMe-Skule' | Select-Object -Last 3",
+        command: "PaperCut (administrasjon) → Printers → FollowMe-Skule → Job Log",
         title: "Sjekk innkomne jobbar på utskriftsserveren",
         category: "Utskrift",
         output: `Time     UserName                  Document              Status
@@ -304,7 +317,7 @@ ola.nordmann@skule.no     True`,
       },
       {
         id: "t3",
-        command: "PaperCut-Admin: Get-UserCardMapping -User 'ola.nordmann@skule.no'",
+        command: "PaperCut (administrasjon) → Users → ola.nordmann@skule.no → kortnummer",
         title: "Kontroller RFID-kortkopling",
         category: "Identitet",
         output: `UserPrincipalName      CardID         LastSeen
@@ -316,42 +329,48 @@ ola.nordmann@skule.no  RF-8841209     08:17 (FollowMe-2etg)`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Fjern manuell IP-skrivar og konfigurer Mobility Print med skule-UPN",
+        title: "Fjern IP-skrivaren og set opp Mobility Print med skulekontoen",
         description:
-          "Avinstaller rå IP-kø på BYOD-PC-en, installer skulen sin Mobility Print-klient og logg inn med `ola.nordmann@skule.no` slik at jobbane blir merkte med rett UPN.",
+          "Slett køen Ola la til sjølv, installer Mobility Print og logg inn med `ola.nordmann@skule.no`.",
         isOptimal: true,
         feedback:
-          "Rett løysing! Mobility Print / autentisert klient knyter utskriftsjobben til skulekontoen uansett kva lokalt brukarnamn elev-PC-en har.",
+          "Rett løysing! Då blir jobben knytt til skulekontoen, uansett kva Ola heiter på sin eigen PC.",
       },
       {
         id: "r2",
-        title: "Bestill nytt elevkort fordi RFID-brikka er defekt",
-        description: "Send eleven til resepsjonen for nytt adgangskort.",
+        title: "Par elevkortet på nytt, så lesaren koplar det til rett konto",
+        description:
+          "Slett kortnummeret i PaperCut og be Ola registrere kortet ein gong til på skrivaren i gangen.",
         isOptimal: false,
-        feedback: "Feil: Kortet loggar eleven inn på skrivaren; det er jobben frå PC-en som har feil brukarnamn.",
+        feedback:
+          "Kortet er alt kopla til rett konto. Det er jobben frå PC-en som kjem inn med feil brukarnamn.",
       },
       {
         id: "r3",
-        title: "Gi lokal brukarkonto «ola» domeneadministrator-rettar",
-        description: "Opprett ein eigen AD-adminbrukar kalla `ola`.",
+        title: "Opprett brukaren `ola` i PaperCut, så serveren kjenner att jobben",
+        description:
+          "Lag ein ekstra konto med det lokale brukarnamnet og kopla elevkortet til den kontoen i staden.",
         isOptimal: false,
-        feedback: "Alvorleg tryggleiksbrot og heilt feil bruk av tilgangar.",
+        feedback:
+          "Då får Ola to kontoar, og alle andre som heiter «ola» på sin PC kan sende jobbar til den same.",
       },
       {
         id: "r4",
-        title: "Deaktiver Follow-Me og la elevar skrive ut direkte utan kort",
-        description: "Skru av autentisering på alle skuleskrivarar.",
+        title: "La Ola halde fram med nettopplasting, sidan den løysinga verkar",
+        description:
+          "Forklar at utskrift frå eigen PC ikkje er støtta, og lukk saka med nettsida som fast løysing.",
         isOptimal: false,
-        feedback: "Ikkje akseptabelt: Går ut over personvern, kostnadskontroll og skulens tryggingskrav.",
+        feedback:
+          "Grei omveg i dag, men rotårsaka står att. Skulen har Mobility Print for akkurat dette.",
       },
     ],
   },
   {
     id: "INC-2043",
-    title: "«Internett verkar ikkje» på éin PC etter skifte av Wi-Fi/DNS",
+    title: "«Internett verkar ikkje» på éin elev-PC",
     category: "Nettverk",
-    priority: "Høg",
-    slaMinutes: 20,
+    priority: "Normal",
+    slaMinutes: 35,
     requesterName: "Maren Tveit",
     requesterRole: "Elev, Vg1 Medieproduksjon",
     device: "STORD-ELV-219 (Windows 11, Wi-Fi SkuleNett)",
@@ -380,11 +399,11 @@ ola.nordmann@skule.no  RF-8841209     08:17 (FollowMe-2etg)`,
       },
       {
         id: "d3",
-        label: "Skjerm – bakgrunnsbilete og oppløysing",
-        agentMessage: "Kva skjermoppløysing står PC-en din på?",
-        userReply: "1920x1080, trur eg? Kvifor spør du om det?",
+        label: "Maskin – alder og garanti",
+        agentMessage: "Kor gammal er PC-en din, og har du framleis garanti på han?",
+        userReply: "Eg fekk han i august, trur eg. Kvifor spør du om det?",
         helpful: false,
-        feedback: "Urelevant for nettverksfeil og tek unødvendig tid.",
+        feedback: "Lite å hente no: PC-en er kopla til nettet, så sjekk innstillingane før du tenkjer på maskinvare.",
       },
     ],
     diagnosticTools: [
@@ -434,31 +453,37 @@ Address:  192.0.2.99
         id: "r1",
         title: "Set DNS tilbake til automatisk (DHCP) og køyr `ipconfig /flushdns`",
         description:
-          "Fjern statisk DNS på Wi-Fi-adapteret slik at skulen sin DHCP tildeler rett DNS-tenar, og tøm DNS-mellomlageret.",
+          "Fjern DNS-adressa Maren skreiv inn på Wi-Fi-kortet, så PC-en får DNS-tenaren til skulen att.",
         isOptimal: true,
         feedback:
-          "Helt rett! Du skilde mellom lag-3-ruting (`ping 1.1.1.1`) og namneoppslag (`nslookup`), fann statisk feil-DNS og retta rotårsaka.",
+          "Heilt rett! Du skilde mellom ruting (`ping 1.1.1.1`) og namneoppslag (`nslookup`), og fann DNS-adressa som var feil.",
       },
       {
         id: "r2",
-        title: "Tilbakestill heile Windows og slett alle filer på PC-en",
-        description: "Køyr full fabrikktilbakestilling av Windows 11.",
+        title: "Gløym nettverket SkuleNett og kopla til på nytt med skulekontoen",
+        description:
+          "Slett Wi-Fi-profilen på PC-en, kopla til att og sjekk om nettsidene opnar seg etterpå.",
         isOptimal: false,
-        feedback: "Altfor drastisk for ei enkel DNS-innstilling som tek 30 sekund å rette.",
+        feedback:
+          "PC-en er alt på nett, `ping 1.1.1.1` svarar. Det er namneoppslaget som feilar.",
       },
       {
         id: "r3",
-        title: "Byt ut det trådlause nettverkskortet på hovudkortet",
-        description: "Bestill nytt Wi-Fi-kort fordi DNS-oppslag feilar.",
+        title: "Køyr «Tilbakestill nettverk» i Windows og installer Wi-Fi-drivaren på nytt",
+        description:
+          "Nullstill alle nettverkskort, start PC-en på nytt og installer siste Wi-Fi-drivar.",
         isOptimal: false,
-        feedback: "Feil: `ping 1.1.1.1` viste at maskinvaren og Wi-Fi-sambandet verkar heilt fint.",
+        feedback:
+          "Dette kan fjerne feilen, men slettar òg VPN og andre nettoppsett. Rett heller den eine innstillinga som er feil.",
       },
       {
         id: "r4",
-        title: "Start opp ruteren i skulebygget på nytt",
-        description: "Kopla frå straumen på hovudswitchen for heile avdelinga.",
+        title: "Meld frå til drift om at DNS-tenaren til skulen er nede for elevane",
+        description:
+          "Eskaler saka til 2. linje og be Maren bruke mobilen til drift har retta DNS-tenaren.",
         isOptimal: false,
-        feedback: "Unødvendig og skapar nedetid for andre når berre éin PC har feil DNS.",
+        feedback:
+          "PC-en spør ikkje DNS-tenaren til skulen i det heile, men `192.0.2.99`. Mobilen på same nett verkar fint.",
       },
     ],
   },
@@ -467,7 +492,7 @@ Address:  192.0.2.99
     title: "Eksternt skrivebord (RDP) til labb-PC blir blokkert",
     category: "Nettverk",
     priority: "Normal",
-    slaMinutes: 30,
+    slaMinutes: 35,
     requesterName: "Henrik Bakke",
     requesterRole: "Faglærar, IKT-labb",
     device: "LAB-PC-07 (Windows 11 Pro, kabelnett)",
@@ -482,9 +507,9 @@ Address:  192.0.2.99
         agentMessage:
           "Hei Henrik! Får du pinga `LAB-PC-07` frå kontor-PC-en din, og verkar RDP til `LAB-PC-06` ved sidan av?",
         userReply:
-          "Ja, `LAB-PC-06` fungerer med RDP med ein gong! `LAB-PC-07` svarar også på ping, så ho er på nett, berre RDP nektar å svare.",
+          "Ja, `LAB-PC-06` verkar med RDP med ein gong! `LAB-PC-07` svarar også på ping, så ho er på nett, berre RDP nektar å svare.",
         helpful: true,
-        feedback: "God isolering: Nettverket og RDP frå klienten fungerer, så blokkeringa ligg lokalt på `LAB-PC-07`.",
+        feedback: "God isolering: Nettverket og RDP frå klienten verkar, så blokkeringa ligg lokalt på `LAB-PC-07`.",
       },
       {
         id: "d2",
@@ -502,7 +527,7 @@ Address:  192.0.2.99
         agentMessage: "Står straumknappen på skjermen til LAB-PC-07 på?",
         userReply: "Skjermen står i kvilemodus, men RDP treng jo ikkje fysisk skjerm.",
         helpful: false,
-        feedback: "Riktig observert av brukaren – skjermstatus påverkar ikkje RDP.",
+        feedback: "Brukaren har rett: om skjermen er på, har ikkje noko å seie for RDP.",
       },
     ],
     diagnosticTools: [
@@ -547,33 +572,39 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Endre nettverksprofilen til Private/Domain med `Set-NetConnectionProfile`",
+        title: "Endre nettverksprofilen til Private med `Set-NetConnectionProfile`",
         description:
-          "Køyr `Set-NetConnectionProfile -InterfaceAlias Ethernet -NetworkCategory Private` (eller forny NLA/domeneprofilen) slik at brannmurreglane for RDP trer i kraft.",
+          "Køyr `Set-NetConnectionProfile -InterfaceAlias Ethernet -NetworkCategory Private` på `LAB-PC-07`.",
         isOptimal: true,
         feedback:
-          "Spot on! Å flytte nettverksprofilen bort frå `Public` løyser RDP-blokkeringa utan å svekkje brannmuren.",
+          "Heilt rett! Då gjeld brannmurreglane for RDP att, utan at du har opna noko nytt i brannmuren.",
       },
       {
         id: "r2",
-        title: "Slå heilt av Windows Defender Firewall på alle profilar",
-        description: "Køyr `Set-NetFirewallProfile -All -Enabled False`.",
+        title: "Slå av Windows-brannmuren på `LAB-PC-07` medan Henrik arbeider",
+        description:
+          "Køyr `Set-NetFirewallProfile -All -Enabled False` og slå brannmuren på att når oppsettet er ferdig.",
         isOptimal: false,
-        feedback: "Utrygt: Å slå av brannmuren opnar alle portar og bryt tryggleiksprinsippa.",
+        feedback:
+          "RDP ville verka, men maskina står heilt open, og slikt blir ofte gløymt. Feilen er profilen, ikkje brannmuren.",
       },
       {
         id: "r3",
-        title: "Opne port 3389 globalt for Public-profilen til alle IP-adresser",
-        description: "Endre brannmurregelen til å tillate RDP på `Public` nettverk.",
+        title: "Utvid RDP-regelen i brannmuren så han òg gjeld for profilen Public",
+        description:
+          "Endre «Remote Desktop - User Mode» til å gjelde alle profilar, så spelar det inga rolle kva nettet heiter.",
         isOptimal: false,
-        feedback: "Ikkje god praksis: Då blir RDP også eksponert om maskina kjem på eit usikkert gjestenett.",
+        feedback:
+          "Då er RDP open også når maskina er på eit usikkert nett. Rett heller profilen, som er sett feil.",
       },
       {
         id: "r4",
-        title: "Byt nettverkskabel fordi port 3389 blir filtrert fysisk i kabelen",
-        description: "Skift til ny Cat6-kabel.",
+        title: "Start RDP-tenesta på nytt og slå Eksternt skrivebord av og på",
+        description:
+          "Køyr `Restart-Service TermService` på `LAB-PC-07` og sjekk innstillinga for Eksternt skrivebord.",
         isOptimal: false,
-        feedback: "Fysiske kablar filtrerer ikkje TCP-portar, og maskina svara allereie på ping.",
+        feedback:
+          "Tenesta køyrer og lyttar alt på port 3389. Trafikken blir stoppa før han når fram til tenesta.",
       },
     ],
   },
@@ -581,8 +612,8 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
     id: "INC-2045",
     title: "Tilsett får «Kontoen er låst» kvar morgon",
     category: "Identitet",
-    priority: "Kritisk",
-    slaMinutes: 15,
+    priority: "Normal",
+    slaMinutes: 35,
     requesterName: "Siri Haugen",
     requesterRole: "Avdelingsleiar",
     device: "STORD-ADM-003 (Windows 11) + privat mobil",
@@ -599,7 +630,7 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
         userReply:
           "Oj… eg gløymde heilt jobb-e-posten i Mail-appen på iPhonen min! Han står berre og hentar e-post i bakgrunnen kvar gong eg får Wi-Fi.",
         helpful: true,
-        feedback: "Avslørande! E-postklientar på mobil med gamalt passord er klassisk årsak til AD-lockout.",
+        feedback: "Avslørande! E-postklientar på mobil med gamalt passord er ei klassisk årsak til at kontoen blir låst.",
       },
       {
         id: "d2",
@@ -612,9 +643,9 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
       },
       {
         id: "d3",
-        label: "Grensesnitt – farge på Outlook-ikonet",
-        agentMessage: "Ser Outlook-ikonet blått ut?",
-        userReply: "Eg får jo ikkje eingong logga inn på Windows!",
+        label: "Programvare – versjon av Outlook",
+        agentMessage: "Kva versjon av Outlook har du på PC-en din?",
+        userReply: "Det veit eg ikkje. Eg får jo ikkje eingong logga inn på Windows!",
         helpful: false,
         feedback: "Lite gjennomtenkt når brukaren sit fast på innloggingsskjermen.",
       },
@@ -622,20 +653,22 @@ Remote Desktop - User Mode (UDP-In)      True     Domain, Private`,
     diagnosticTools: [
       {
         id: "t1",
-        command: "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 2",
+        command: "Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 2 | Format-List",
         title: "Sjekk Event ID 4740 (Account Lockout) på domenekontrollar",
         category: "Identitet",
-        output: `TimeCreated : 30.11.2026 08:31:12
-EventID     : 4740
-TargetUser  : siri.haugen
-CallerName  : EXCH-SYNC-PROXY01 (ActiveSync / Mobile Mail)
+        output: `TimeCreated : 03.12.2026 08:31:12
+Id          : 4740
+Message     : A user account was locked out.
+              Account Name:          siri.haugen
+              Caller Computer Name:  EXCH01   (e-post frå mobil)
 
-TimeCreated : 29.11.2026 08:12:44
-EventID     : 4740
-TargetUser  : siri.haugen
-CallerName  : STORD-ADM-003`,
+TimeCreated : 02.12.2026 08:12:44
+Id          : 4740
+Message     : A user account was locked out.
+              Account Name:          siri.haugen
+              Caller Computer Name:  STORD-ADM-003`,
         keyFinding: true,
-        summaryHint: "Låsinga kjem frå både Exchange ActiveSync (mobil) og gamle lagra data på `STORD-ADM-003`.",
+        summaryHint: "Låsinga kjem både frå e-posttenaren `EXCH01` (mobilen) og frå `STORD-ADM-003` (PC-en).",
       },
       {
         id: "t2",
@@ -645,54 +678,60 @@ CallerName  : STORD-ADM-003`,
         output: `SamAccountName  : siri.haugen
 LockedOut       : True
 BadPwdCount     : 5
-PasswordLastSet : 27.11.2026 14:22:09`,
+PasswordLastSet : 30.11.2026 14:22:09`,
         keyFinding: true,
         summaryHint: "Passordet vart bytta måndag, og 5 feila forsøk frå bakgrunnsklientar har låst kontoen.",
       },
       {
         id: "t3",
-        command: "Invoke-Command STORD-ADM-003 { cmdkey /list }",
+        command: "cmdkey /list   (køyrt på PC-en til Siri, i hennar økt)",
         title: "Sjekk lagra legitimasjon i Windows Credential Manager",
         category: "Identitet",
         output: `Target: MicrosoftOffice16_Data:SSPI:siri.haugen@stord.vgs.no
 Type: Generic  User: siri.haugen@stord.vgs.no (Saved: 14.08.2026)
 
-Target: Domain:target=\\filesrv01\felles
+Target: Domain:target=filesrv01
 Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
         keyFinding: true,
-        summaryHint: "Utgåtte passord ligg lagra i Credential Manager frå august.",
+        summaryHint: "PC-en har gamle passord lagra frå august, i det Windows kallar Credential Manager.",
       },
     ],
     resolutionOptions: [
       {
         id: "r1",
-        title: "Lås opp AD-kontoen, slett gamle oppføringar i Credential Manager og oppdater mobil-e-post",
+        title: "Fjern gamle passord på PC og mobil, og lås så opp kontoen i AD",
         description:
-          "Rydd utdaterte passord i `cmdkey` på PC-en, få brukaren til å oppdatere passordet i e-postappen på mobilen, og køyr `Unlock-ADAccount siri.haugen`.",
+          "Oppdater Mail-appen, slett gamle oppføringar på PC-en og køyr `Unlock-ADAccount`.",
         isOptimal: true,
         feedback:
-          "Heilt optimalt! Du fjerna begge kjeldene til feila bakgrunnsinnlogging før eller samtidig med at kontoen vart opplåst.",
+          "Heilt rett! Du fjerna begge kjeldene til dei feila innloggingane, så kontoen ikkje låser seg att i morgon.",
       },
       {
         id: "r2",
-        title: "Berre lås opp kontoen i AD utan å sjekke kva som triggar låsinga",
-        description: "Køyr `Unlock-ADAccount` og lukk saka.",
+        title: "Lås opp kontoen i AD og be Siri ringje att om det skjer på nytt",
+        description:
+          "Køyr `Unlock-ADAccount siri.haugen`, stadfest at ho kjem inn på PC-en, og lukk saka som løyst.",
         isOptimal: false,
-        feedback: "Kontoen vil låse seg på nytt innan få minutt fordi mobilen og Credential Manager framleis sender gamalt passord.",
+        feedback:
+          "Kontoen låser seg fort att, for mobilen og PC-en sender framleis det gamle passordet.",
       },
       {
         id: "r3",
-        title: "Slå av kontolåsing (Account Lockout Threshold = 0) i heile domenet",
-        description: "Deaktiver lockout-policyen i Default Domain Policy.",
+        title: "Gi Siri eit nytt mellombels passord og krev at ho byter ved innlogging",
+        description:
+          "Nullstill passordet i AD, lås opp kontoen og be Siri velje eit nytt passord når ho loggar på.",
         isOptimal: false,
-        feedback: "Alvorleg tryggleikssvekkjing: Gjer domenet sårbart for brute-force-åtak.",
+        feedback:
+          "Endå eit nytt passord gjer det berre verre. Mobilen har framleis eit gammalt og låser kontoen på nytt.",
       },
       {
         id: "r4",
-        title: "Slett AD-kontoen til avdelingsleiaren og opprett ny brukar",
-        description: "Fjern `siri.haugen` og lag `siri.haugen2`.",
+        title: "Hev grensa for kontolåsing i domenet frå 5 til 50 feila forsøk",
+        description:
+          "Endre lockout-policyen i Default Domain Policy, så bakgrunnsforsøka ikkje rekk å låse kontoen.",
         isOptimal: false,
-        feedback: "Katastrofal løysing: Øydelegg e-post, rettar og brukarprofil utan grunn.",
+        feedback:
+          "Då er det lettare å gjette passord for alle kontoane i domenet, og dei gamle passorda ligg framleis att.",
       },
     ],
   },
@@ -718,7 +757,7 @@ Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
         userReply:
           "Nei, eg har ikkje klikka endå – eg synest teksten såg litt rar ut og tok kontakt med dykk først.",
         helpful: true,
-        feedback: "Førsteklasses respons! Å avklare om brukaren har klikka avgjer om kontoen er kompromittert.",
+        feedback: "Godt spurt! Å avklare om brukaren har klikka avgjer om kontoen er kompromittert.",
       },
       {
         id: "d2",
@@ -742,34 +781,36 @@ Type: Domain Password  User: STORD\\siri.haugen (Saved: 14.08.2026)`,
     diagnosticTools: [
       {
         id: "t1",
-        command: "Get-MessageTraceDetail -Recipient knut.eide@stord.vgs.no -Subject '*går ut*'",
-        title: "Analyser avsendar, Reply-To og SPF/DKIM i e-postlogg",
+        command: "Outlook på nettet → meldinga → Vis meldingskjelde (meldingshovud)",
+        title: "Les avsendar, Reply-To og SPF/DKIM i meldingshovudet",
         category: "Tryggleik",
-        output: `SenderAddress : helpdesk@stord-skule-verifisering.xyz
-Reply-To      : collect88@proton.me
-SPF           : Fail (IP 185.220.101.44 not authorized)
-DKIM          : None
-DMARC         : Fail
-LinkTarget    : hxxps://login-stord-vgs.verify-id[.]xyz/oauth`,
+        output: `From: "IT-Support Stord" <helpdesk@stord-skule-verifisering.xyz>
+Reply-To: svar@innsamling.example
+Authentication-Results: spf=fail (sender IP is 203.0.113.44);
+  dkim=none; dmarc=fail
+
+Lenkje i teksten: hxxps://login-stord-vgs.verify-id[.]xyz/oauth`,
         keyFinding: true,
         summaryHint: "Klar phishing-kampanje: SPF/DMARC feilar, eksternt `.xyz`-domene og falsk innloggingsside.",
       },
       {
         id: "t2",
-        command: "Get-MailTrafficReport -SenderDomain 'stord-skule-verifisering.xyz'",
+        command: "Microsoft Defender → E-post og samarbeid → Explorer → avsendardomene",
         title: "Sjekk om fleire tilsette eller elevar fekk same e-posten",
         category: "Tryggleik",
-        output: `RecipientsMatched : 14 users (11 blocked by Quarantine, 3 delivered to Inbox)
-ClickEvents       : 0 clicks recorded in Defender`,
+        output: `Mottakarar      : 14
+I karantene     : 11
+Levert i innboks: 3
+Klikk på lenkja : 0`,
         keyFinding: true,
         summaryHint: "3 brukarar fekk e-posten i innboksen, men ingen har klikka enno.",
       },
       {
         id: "t3",
-        command: "Get-AzureADUserSignInLog -User knut.eide@stord.vgs.no -LastHours 24",
+        command: "Microsoft Entra → Brukarar → Knut Eide → Påloggingsloggar (siste 24 timar)",
         title: "Kontroller siste innloggingar for brukaren",
         category: "Identitet",
-        output: `2026-11-30 08:05  IP: 193.90.14.20 (Stord VGS)  App: Microsoft 365  Status: Success`,
+        output: `03.12.2026 08:05  IP: 198.51.100.20 (skulenettet)  App: Microsoft 365  Status: Vellykka`,
         keyFinding: false,
         summaryHint: "Ingen uvanlege innloggingar frå framande IP-adresser.",
       },
@@ -777,39 +818,45 @@ ClickEvents       : 0 clicks recorded in Defender`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Be brukaren ikkje klikke, blokker domenet/avsendaren og trekk tilbake e-posten frå dei 3 innboksane",
+        title: "Stadfest at det er phishing, blokker avsendaren og fjern e-posten hos alle",
         description:
-          "Stadfest til Knut at det er phishing, be han rapportere/slette meldinga, og blokker `stord-skule-verifisering.xyz` + fjern dei leverte kopiane i e-postvernet.",
+          "Be Knut rapportere meldinga, blokker domenet og fjern dei tre kopiane som er leverte.",
         isOptimal: true,
         feedback:
-          "Eksemplarisk tryggleikshandtering! Du verna brukaren, verifiserte 0 klikk og rydda opp for resten av skulen.",
+          "Svært god tryggleikshandtering! Du verna Knut, sjekka at ingen hadde klikka, og rydda opp for resten av skulen.",
       },
       {
         id: "r2",
-        title: "Be brukaren logge inn via lenkja for sikkerheits skuld så kontoen ikkje blir sletta",
-        description: "Svar at det sikkert er ei ekte melding frå fylket.",
+        title: "Be Knut slette e-posten, og lukk saka sidan han ikkje har klikka",
+        description:
+          "Ros Knut for at han spurde først, be han slette meldinga og noter at kontoen hans ikkje er råka.",
         isOptimal: false,
-        feedback: "Kritisk feil! Dette ville ha levert passordet og MFA-tokenet rett til angriparane.",
+        feedback:
+          "Knut er trygg, men to andre har same e-post i innboksen. Avsendaren må blokkerast og meldingane fjernast.",
       },
       {
         id: "r3",
-        title: "Be brukaren vidareformidle e-posten til alle kollegaene som åtvaring med lenkja inntakt",
-        description: "Send phishing-lenkja rundt til alle lærarar.",
+        title: "Byt passord og logg ut alle økter for Knut, og lukk så saka",
+        description:
+          "Nullstill passordet hans, avslutt aktive økter i Microsoft 365 og be han logge inn på nytt.",
         isOptimal: false,
-        feedback: "Risikabelt: Å sende aktiv phishing-lenkje rundt kan føre til at andre klikkar ved eit uhell.",
+        feedback:
+          "Rett om han hadde gitt frå seg passordet. Det har han ikkje, og dei andre mottakarane er framleis utsette.",
       },
       {
         id: "r4",
-        title: "Reinstaller Outlook på PC-en til Knut",
-        description: "Slett Office-pakken og legg han inn på nytt.",
+        title: "Send e-posten vidare til alle tilsette, så dei veit korleis han ser ut",
+        description:
+          "Vidaresend meldinga til heile skulen med ei åtvaring øvst om at ingen må klikke på lenkja.",
         isOptimal: false,
-        feedback: "Heilt irrelevant for ei ekstern phishing-melding.",
+        feedback:
+          "Då spreier du sjølv ei lenkje som er farleg. Bruk skjermbilete i åtvaringa, og fjern originalen frå innboksane.",
       },
     ],
   },
   {
     id: "INC-2047",
-    title: "Bærbar PC er ekstremt treg og Windows-oppdatering feilar",
+    title: "Berbar PC er ekstremt treg og Windows-oppdatering feilar",
     category: "System",
     priority: "Normal",
     slaMinutes: 35,
@@ -863,8 +910,8 @@ C     237.4   0.38`,
       },
       {
         id: "t2",
-        command: "Get-FolderSizes C:\\Users\\theavik\\Downloads, C:\\Windows\\Temp, $env:LOCALAPPDATA\\Microsoft\\Teams",
-        title: "Finn største plass-tjuvar på C:",
+        command: "Innstillingar → System → Lagring → Vis fleire kategoriar",
+        title: "Finn kva som tek mest plass på C:",
         category: "System",
         output: `Path                                      SizeGB
 ----                                      ------
@@ -889,33 +936,39 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Rydd temp/update-cache, flytt store mediefiler til OneDrive/nettverksdisk med brukaren og køyr Windows Update på nytt",
+        title: "Rydd i store filer saman med Thea, og køyr så Windows Update på nytt",
         description:
-          "Køyr Diskopprydding / Storage Sense på temp og oppdateringscache, flytt gamle prosjektfiler frå `Downloads` til OneDrive etter avtale med Thea, og køyr Windows Update når `C:` har > 20 GB ledig.",
+          "Køyr Lagringssensor og flytt videofilene ho vil ta vare på til OneDrive før du oppdaterer.",
         isOptimal: true,
         feedback:
-          "Helt rett! Du løyser både ytingsproblemet og Windows Update på ein trygg måte utan å slette arbeidet til eleven.",
+          "Heilt rett! Du løyser både den trege PC-en og Windows Update, utan å slette noko arbeid.",
       },
       {
         id: "r2",
-        title: "Slett heile `C:\\Users\\theavik` utan å spørje for å frigjere plass raskt",
-        description: "Fjern brukarmappa med Force.",
+        title: "Tøm `Downloads`-mappa på PC-en, sidan det er ho som tek mest plass",
+        description:
+          "Slett dei 48 GB-ane i Nedlastingar med ein gong, og køyr Windows Update når det er plass på disken.",
         isOptimal: false,
-        feedback: "Uforsvarleg! Då slettar du skuleoppgåver og personlege filer utan samtykke.",
+        feedback:
+          "Der ligg råvideoen til medieprosjektet til Thea. Slett aldri brukarfiler utan å avtale det først.",
       },
       {
         id: "r3",
-        title: "Skru av Windows Update permanent så feilmeldinga forsvinn",
-        description: "Deaktiver `wuauserv`-tenesta.",
+        title: "Nullstill Windows Update og last ned oppdateringane på nytt",
+        description:
+          "Stopp `wuauserv`, slett innhaldet i `SoftwareDistribution`, start tenesta att og søk etter oppdateringar.",
         isOptimal: false,
-        feedback: "Løyser ikkje at disken er full og etterlet PC-en utan tryggleiksoppdateringar.",
+        feedback:
+          "Det frigjer litt over 11 GB, men disken er snart full att. Rydd i dei store filene saman med Thea.",
       },
       {
         id: "r4",
-        title: "Byt batteriet i den bærbare PC-en",
-        description: "Bestill nytt batteri for å få betre fart.",
+        title: "Tilbakestill Windows på PC-en og vel «Behald filene mine»",
+        description:
+          "Start tilbakestilling frå Innstillingar, så forsvinn gamle program og Windows blir raskare att.",
         isOptimal: false,
-        feedback: "Feil diagnose: Årsaka er manglande plass på SSD-en, ikkje batteriet.",
+        feedback:
+          "For drastisk. Alle program må installerast på nytt, og dei store videofilene ligg framleis på disken.",
       },
     ],
   },
@@ -924,7 +977,7 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
     title: "Ekstern skjerm på USB-C-dokk gir ikkje bilete, berre lading",
     category: "Maskinvare",
     priority: "Normal",
-    slaMinutes: 25,
+    slaMinutes: 35,
     requesterName: "Joakim Hauge",
     requesterRole: "Lærar, naturfag",
     device: "Lenovo ThinkPad L14 + Dell USB-C-dokk på rom 204",
@@ -941,7 +994,7 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
         userReply:
           "Aha! Eg fann ikkje den andre enden i farten, så eg tok den kvite mobil-ladekabelen min og kopla mellom dokken og PC-en.",
         helpful: true,
-        feedback: "Klassisk! Ein rein mobil-ladekabel manglar ofte høgfartsleiarar for DisplayPort Alt Mode.",
+        feedback: "Klassisk! Ein rein mobil-ladekabel manglar ofte leiarane som biletet går gjennom (DisplayPort Alt Mode).",
       },
       {
         id: "d2",
@@ -955,11 +1008,11 @@ C:\\Users\\theavik\\AppData\\Local\\Temp      9.7 GB`,
       },
       {
         id: "d3",
-        label: "Reingjering – tørke støv av skjermflata",
-        agentMessage: "Kan det vere støv på sjølve skjermglaset?",
-        userReply: "Nei, skjermen er rein og viser tydeleg «No HDMI/DP Signal».",
+        label: "Skjerm – kor gammal er han?",
+        agentMessage: "Veit du kor gammal skjermen på rom 204 er?",
+        userReply: "Nei, men han verka fint i går. No står det berre «No HDMI/DP Signal».",
         helpful: false,
-        feedback: "Irrelevant når skjermen melder manglande videosignal.",
+        feedback: "Lite å hente: Skjermen lever og seier sjølv at signalet manglar. Spør heller om kabel og port.",
       },
     ],
     diagnosticTools: [
@@ -982,10 +1035,11 @@ DISPLAY\\LEN40A9\\4&1b22c1a&0&UID8388688_0   (Intern laptop-skjerm)
         category: "Maskinvare",
         output: `Status  FriendlyName
 ------  ------------
-OK      USB 2.0 Hub (Mobile Charge Cable detected - Alt Mode not negotiated)
+OK      Billboard Device
+OK      Generic USB Hub
 OK      USB Input Device (Mouse)`,
         keyFinding: true,
-        summaryHint: "Kabelen forhandlar berre USB 2.0 + straum, ikkje DisplayPort Alt Mode!",
+        summaryHint: "«Billboard Device» er måten USB-C seier frå på når PC og dokk ikkje blir samde om å sende bilete (DisplayPort Alt Mode). Berre straum og USB 2.0 verkar.",
       },
       {
         id: "t3",
@@ -1002,33 +1056,39 @@ Intel Iris Xe Graphics   31.0.101.5333   OK`,
     resolutionOptions: [
       {
         id: "r1",
-        title: "Byt til godkjend USB-C-kabel med DisplayPort Alt Mode i rett port og sjekk skjerminngang",
+        title: "Byt til dokk-kabelen og bruk USB-C-porten med lyn- eller skjermsymbol",
         description:
-          "Kopla frå mobil-ladekabelen, set den originale USB-C/Thunderbolt-dokk-kabelen i porten med DisplayPort/lyn-symbol på PC-en og stadfest skjermmodus (`Win + P` → Utvid).",
+          "Set den originale kabelen i rett port på PC-en, og vel «Utvid» med `Win + P` når skjermen dukkar opp.",
         isOptimal: true,
         feedback:
-          "Helt rett! Du fann både feil kabeltype (USB 2.0-ladekabel utan DisplayPort Alt Mode) og feil port, og sikra stabilt bilete.",
+          "Heilt rett! Både kabelen og porten var feil. Ladekabelen har straum og USB 2.0, men ikkje leiarar for bilete.",
       },
       {
         id: "r2",
-        title: "Byt ut heile kateterskjermen fordi panelet er defekt",
-        description: "Meld inn garanti på skjermen og ta han ned frå veggen.",
+        title: "Installer siste Intel-grafikkdrivar og fastvare til dokken, og start om att",
+        description:
+          "Hent drivarar frå Lenovo og Dell, installer begge og prøv same tilkopling ein gong til etter omstart.",
         isOptimal: false,
-        feedback: "Feil: Skjermen verkar fint, han får berre ikkje videosignal gjennom ladekabelen.",
+        feedback:
+          "Drivaren er i orden. Ladekabelen kan ikkje overføre bilete, uansett kva drivar du installerer.",
       },
       {
         id: "r3",
-        title: "Nedgrader BIOS og slett Intel-grafikkdrivaren",
-        description: "Avinstaller grafikkortet i Enheitsbehandling.",
+        title: "Behald ladekabelen, men flytt han til den andre USB-C-porten på PC-en",
+        description:
+          "Be Joakim bruke porten med lyn-symbolet i staden, sidan den porten støttar ekstern skjerm.",
         isOptimal: false,
-        feedback: "Unødvendig og risikabelt når maskina berre manglar DP Alt Mode-kabel.",
+        feedback:
+          "Halvvegs: porten blir rett, men mobil-ladekabelen manglar framleis leiarane som biletet går gjennom.",
       },
       {
         id: "r4",
-        title: "Be læraren bruke PowerPoint utan projektor resten av året",
-        description: "Lukk saka utan å skifte kabel.",
+        title: "Byt ut dokken på rom 204, sidan han ikkje sender bilete vidare",
+        description:
+          "Hent ein ny dokk frå lageret, kopla om skjerm og mus, og send den gamle inn på garanti.",
         isOptimal: false,
-        feedback: "Ikkje ei løysing!",
+        feedback:
+          "Dokken er truleg heilt fin. Test alltid med rett kabel og rett port før du byter utstyr.",
       },
     ],
   },
